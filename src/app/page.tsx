@@ -6,7 +6,7 @@ export default function Home() {
   return (
     <div className="flex flex-1 flex-col items-center justify-center bg-background">
       <main className="flex w-full max-w-xl flex-col items-center gap-6 px-6 py-32 text-center">
-       <Image
+        <Image
           src="/skeningevvs-faktura-logga.png"
           alt="Skeninge VVS logotyp"
           width={300}
@@ -15,7 +15,7 @@ export default function Home() {
           priority
         />
         <h1 className="text-3xl font-semibold tracking-tight text-sky-800">
-         LOGGEN
+          LOGGEN
         </h1>
 
         <Image
@@ -34,7 +34,6 @@ export default function Home() {
           <Button asChild size="lg" className="sm:w-40">
             <Link href="/logga-in">Logga in</Link>
           </Button>
-       
         </div>
       </main>
     </div>

@@ -11,9 +11,7 @@ import NyOffertKlient from "@/components/minasidor/offert/ny-offert-klient";
 export default function NyOffertPage() {
   return (
     <Sida>
-      <Suspense
-        fallback={<SidLaddar />}
-      >
+      <Suspense fallback={<SidLaddar />}>
         <NyOffertInnehall />
       </Suspense>
     </Sida>

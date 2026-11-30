@@ -238,9 +238,7 @@ export function OffertPdf({
                 <Text style={[S.tdRight, S.kolAntal]}>
                   {formateraAntal(rad.antal, rad.enhet)}
                 </Text>
-                <Text style={[S.tdRight, S.kolAPris]}>
-                  {fakturaAPris(rad)}
-                </Text>
+                <Text style={[S.tdRight, S.kolAPris]}>{fakturaAPris(rad)}</Text>
                 <Text style={[S.tdRight, S.tdBold, S.kolBelopp]}>
                   {kr(rad.belopp)}
                 </Text>

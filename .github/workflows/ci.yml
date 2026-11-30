@@ -1,0 +1,54 @@
+# Kontrollerar varje push och pull request: typer, lint, tester och formatering.
+#
+# OBS: Vercel väntar inte på CI. En push till `skeningevvs main` driftsätts
+# även om det här jobbet blir rött – kör därför samma kontroller lokalt innan
+# du pushar (se "Klart betyder" i AGENTS.md).
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+# En ny push avbryter en körning som fortfarande pågår på samma gren
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  kontroll:
+    name: Typer, lint, tester och formatering
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # Ingen riktig databas eller nyckel behövs – inget här ansluter.
+      # `prisma generate` (postinstall) läser prisma.config.ts, och
+      # next.config.ts kräver ett UploadThing-app-id utanför dev-läge.
+      # Token är bara base64 av {"appId":"ci"}, ingen hemlighet.
+      DATABASE_URL: postgresql://ci:ci@localhost:5432/ci
+      UPLOADTHING_TOKEN: eyJhcHBJZCI6ImNpIn0=
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Typkontroll
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Tester
+        run: npm test
+
+      - name: Formatering
+        run: npm run format:check

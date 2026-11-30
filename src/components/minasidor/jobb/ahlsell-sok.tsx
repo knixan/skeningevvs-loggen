@@ -3,10 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Loader2, Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
-import {
-  sokAhlsellArtiklar,
-  type AhlsellTraff,
-} from "@/lib/ahlsell-actions";
+import { sokAhlsellArtiklar, type AhlsellTraff } from "@/lib/ahlsell-actions";
 import { prisvarning } from "@/lib/ahlsell";
 
 const kr = (ore: number) =>
@@ -35,9 +32,12 @@ export default function AhlsellSok({
   const senasteSok = useRef(0);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  useEffect(() => () => {
-    if (timer.current) clearTimeout(timer.current);
-  }, []);
+  useEffect(
+    () => () => {
+      if (timer.current) clearTimeout(timer.current);
+    },
+    [],
+  );
 
   function sokEfter(text: string) {
     setSok(text);
@@ -135,10 +135,7 @@ export default function AhlsellSok({
                         {t.bestallningsmultipel > 1 &&
                           ` · Säljs i ${t.bestallningsmultipel.toLocaleString("sv-SE")} ${t.enhet.toLowerCase()}`}
                         {varning && (
-                          <span className="text-varning">
-                            {" "}
-                            · {varning}
-                          </span>
+                          <span className="text-varning"> · {varning}</span>
                         )}
                       </p>
                     </div>

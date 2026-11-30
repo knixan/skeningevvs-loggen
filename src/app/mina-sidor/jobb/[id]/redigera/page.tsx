@@ -69,8 +69,8 @@ async function RedigeraJobbInnehall({
       />
       {faktura && (
         <InfoRuta>
-          Faktura {faktura.fakturanummer} är utfärdad och sparad. Ändringar
-          här påverkar inte fakturan.
+          Faktura {faktura.fakturanummer} är utfärdad och sparad. Ändringar här
+          påverkar inte fakturan.
         </InfoRuta>
       )}
       <EditJobClient

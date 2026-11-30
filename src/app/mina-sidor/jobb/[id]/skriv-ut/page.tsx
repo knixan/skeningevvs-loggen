@@ -2,7 +2,11 @@ import { Suspense } from "react";
 import { redirect, notFound } from "next/navigation";
 import { idagISverige } from "@/lib/datum";
 import { fakturaFel, skapaFakturaData } from "@/lib/faktura";
-import { jobbPrisunderlag, beräknaFaktura, rotTakVarning } from "@/lib/job-schema";
+import {
+  jobbPrisunderlag,
+  beräknaFaktura,
+  rotTakVarning,
+} from "@/lib/job-schema";
 import {
   getJob,
   getCompanySettings,

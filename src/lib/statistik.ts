@@ -115,7 +115,11 @@ export async function räknaStatistik(
       obetaltJustNu(db, companyId, idag),
       // Jobb som är fakturerade utan utfärdad faktura saknar fakturadatum
       db.job.count({
-        where: { companyId, fakturerat: true, fakturor: { none: GALLANDE_FAKTURA } },
+        where: {
+          companyId,
+          fakturerat: true,
+          fakturor: { none: GALLANDE_FAKTURA },
+        },
       }),
     ]);
 
@@ -396,7 +400,9 @@ async function obetaltJustNu(db: Db, companyId: string, idag: string) {
   ]);
 
   const utanFakturaOre = utanFaktura.reduce(
-    (summa, j) => summa + kronorTillOre(beräknaFaktura(jobbPrisunderlag(mapJob(j))).attBetala),
+    (summa, j) =>
+      summa +
+      kronorTillOre(beräknaFaktura(jobbPrisunderlag(mapJob(j))).attBetala),
     0,
   );
 

@@ -22,10 +22,7 @@ import {
 } from "@/lib/job-schema";
 import JobOverviewDialog from "../oversikt/job-overview-dialog";
 import { BildVisare } from "../bild-visare";
-import {
-  StatusBadge,
-  FoljUppBadge,
-} from "../oversikt/job-overview-badges";
+import { StatusBadge, FoljUppBadge } from "../oversikt/job-overview-badges";
 
 interface Props {
   jobs: Job[];
@@ -91,7 +88,10 @@ export default function JobList({ jobs, onEdit, onDelete }: Props) {
                     {customerAddress || "Ingen adress angiven"}
                   </p>
                   <p className="flex items-center gap-1 truncate text-xs text-muted-foreground">
-                    <CalendarDays className="h-3.5 w-3.5 shrink-0" aria-hidden />
+                    <CalendarDays
+                      className="h-3.5 w-3.5 shrink-0"
+                      aria-hidden
+                    />
                     <span className="truncate">
                       Skapat {kortTidpunkt(job.skapad)}
                       {senastArbetat &&
@@ -139,9 +139,7 @@ export default function JobList({ jobs, onEdit, onDelete }: Props) {
                 <div className="flex flex-wrap items-center gap-1.5">
                   <StatusBadge job={job} />
                   <FoljUppBadge job={job} />
-                  {job.fakturerat && (
-                    <Chip ton="varning">Fakturerat</Chip>
-                  )}
+                  {job.fakturerat && <Chip ton="varning">Fakturerat</Chip>}
                   {job.betalt && <Chip ton="ok">Betalt</Chip>}
                   {job.rotAvdrag && <Chip>ROT</Chip>}
                 </div>

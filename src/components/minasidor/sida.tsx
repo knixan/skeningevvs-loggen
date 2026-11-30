@@ -107,8 +107,7 @@ export function InfoRuta({
       className={cn(
         "mb-6 rounded-lg border px-4 py-3 text-sm",
         ton === "info" && "bg-muted/40 text-muted-foreground",
-        ton === "varning" &&
-          "border-varning/30 bg-varning/10 text-varning",
+        ton === "varning" && "border-varning/30 bg-varning/10 text-varning",
       )}
     >
       {children}

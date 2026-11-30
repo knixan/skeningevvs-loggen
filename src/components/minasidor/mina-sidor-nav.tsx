@@ -66,7 +66,11 @@ export function MinaSidorMobileNav() {
               active ? "text-foreground" : "text-muted-foreground",
             )}
           >
-            <Icon className="h-5 w-5" strokeWidth={active ? 2.5 : 2} aria-hidden />
+            <Icon
+              className="h-5 w-5"
+              strokeWidth={active ? 2.5 : 2}
+              aria-hidden
+            />
             <span className="max-w-full truncate">{mobileLabel}</span>
           </Link>
         );

@@ -50,7 +50,8 @@ export function arGiltigtMomsNummer(nr: string): boolean {
   return /^SE\d{10}01$/.test(normaliseraMomsNummer(nr));
 }
 
-const MOMSNR_FEL = "Momsreg.nr skrivs SE + tio siffror + 01, t.ex. SE556677889901";
+const MOMSNR_FEL =
+  "Momsreg.nr skrivs SE + tio siffror + 01, t.ex. SE556677889901";
 
 const momsNummerFalt = z
   .string()
@@ -65,52 +66,52 @@ const momsNummerFalt = z
 
 export const customerSchema = z
   .object({
-  typ: z.enum(["privat", "foretag"]).default("privat"),
-  namn: z.string().trim().min(1, "Namn krävs").max(120),
-  adress: z.string().trim().max(200).optional().default(""),
-  postnummer: z.string().trim().max(10).optional().default(""),
-  ort: z.string().trim().max(100).optional().default(""),
-  telefon: z
-    .string()
-    .trim()
-    .max(30)
-    .regex(/^[0-9+\-\s()]*$/, "Endast siffror och + - ( ) tillåtna")
-    .optional()
-    .default(""),
-  epost: z
-    .email({ error: "Ogiltig e-post" })
-    .trim()
-    .max(200)
-    .optional()
-    .or(z.literal("")),
-  personnummer: z
-    .string()
-    .trim()
-    .max(30)
-    .refine(
-      (v) => v === "" || arGiltigtPersonnummer(v),
-      "Personnumret stämmer inte – kontrollera siffrorna (ÅÅÅÅMMDD-XXXX)",
-    )
-    .optional()
-    .default(""),
-  foretagsnamn: z.string().trim().max(120).optional().default(""),
-  kontaktperson: z.string().trim().max(120).optional().default(""),
-  orgNummer: z.string().trim().max(30).optional().default(""),
-  fastighetsbeteckning: z.string().trim().max(120).optional().default(""),
-  lagenhetsnummer: z.string().trim().max(30).optional().default(""),
-  bostadsrattsforening: z.string().trim().max(120).optional().default(""),
-  brfOrgNummer: z
-    .string()
-    .trim()
-    .max(30)
-    .refine(
-      (v) => v === "" || arGiltigtOrgNummer(v),
-      "Organisationsnumret stämmer inte (NNNNNN-NNNN)",
-    )
-    .optional()
-    .default(""),
-  omvandByggmoms: z.boolean().optional().default(false),
-  momsNummer: momsNummerFalt.optional().default(""),
+    typ: z.enum(["privat", "foretag"]).default("privat"),
+    namn: z.string().trim().min(1, "Namn krävs").max(120),
+    adress: z.string().trim().max(200).optional().default(""),
+    postnummer: z.string().trim().max(10).optional().default(""),
+    ort: z.string().trim().max(100).optional().default(""),
+    telefon: z
+      .string()
+      .trim()
+      .max(30)
+      .regex(/^[0-9+\-\s()]*$/, "Endast siffror och + - ( ) tillåtna")
+      .optional()
+      .default(""),
+    epost: z
+      .email({ error: "Ogiltig e-post" })
+      .trim()
+      .max(200)
+      .optional()
+      .or(z.literal("")),
+    personnummer: z
+      .string()
+      .trim()
+      .max(30)
+      .refine(
+        (v) => v === "" || arGiltigtPersonnummer(v),
+        "Personnumret stämmer inte – kontrollera siffrorna (ÅÅÅÅMMDD-XXXX)",
+      )
+      .optional()
+      .default(""),
+    foretagsnamn: z.string().trim().max(120).optional().default(""),
+    kontaktperson: z.string().trim().max(120).optional().default(""),
+    orgNummer: z.string().trim().max(30).optional().default(""),
+    fastighetsbeteckning: z.string().trim().max(120).optional().default(""),
+    lagenhetsnummer: z.string().trim().max(30).optional().default(""),
+    bostadsrattsforening: z.string().trim().max(120).optional().default(""),
+    brfOrgNummer: z
+      .string()
+      .trim()
+      .max(30)
+      .refine(
+        (v) => v === "" || arGiltigtOrgNummer(v),
+        "Organisationsnumret stämmer inte (NNNNNN-NNNN)",
+      )
+      .optional()
+      .default(""),
+    omvandByggmoms: z.boolean().optional().default(false),
+    momsNummer: momsNummerFalt.optional().default(""),
   })
   .refine((d) => !(d.typ === "foretag" && d.omvandByggmoms && !d.momsNummer), {
     message: "Omvänd byggmoms kräver kundens momsregistreringsnummer",
@@ -135,7 +136,8 @@ export function kundensNamn(
   kund?: Pick<CustomerInput, "typ" | "namn" | "foretagsnamn"> | null,
 ): string {
   if (!kund) return "";
-  const foretag = kund.typ === "foretag" ? (kund.foretagsnamn ?? "").trim() : "";
+  const foretag =
+    kund.typ === "foretag" ? (kund.foretagsnamn ?? "").trim() : "";
   return foretag || kund.namn.trim();
 }
 
@@ -395,8 +397,8 @@ export const jobSchema = z
 
     foljUpp: z.boolean().default(false),
     // Tom sträng = inget datum valt (så skickar <input type="date"> ett tomt fält)
-    foljUppDatum: z
-      .iso.date({ error: "Ogiltigt datum" })
+    foljUppDatum: z.iso
+      .date({ error: "Ogiltigt datum" })
       .optional()
       .or(z.literal("")),
 
@@ -405,8 +407,16 @@ export const jobSchema = z
     arbetstider: z.array(arbetstidSchema).default([]),
     ovrigaKostnader: z.array(ovrigKostnadSchema).default([]),
 
-    anteckningar: z.string().max(2000, högstTecken(2000)).optional().default(""),
-    utfortArbete: z.string().max(2000, högstTecken(2000)).optional().default(""),
+    anteckningar: z
+      .string()
+      .max(2000, högstTecken(2000))
+      .optional()
+      .default(""),
+    utfortArbete: z
+      .string()
+      .max(2000, högstTecken(2000))
+      .optional()
+      .default(""),
     planeratArbete: z
       .string()
       .max(2000, högstTecken(2000))
@@ -655,7 +665,9 @@ export function offertPrisunderlag(
 }
 
 export function beräknaSummering(job: Prisunderlag) {
-  const artiklarSum = summa(job.artiklar.map((a) => radBelopp(a.pris, a.antal)));
+  const artiklarSum = summa(
+    job.artiklar.map((a) => radBelopp(a.pris, a.antal)),
+  );
   // Bara för egen uppföljning – inköpspriset syns aldrig för kunden
   const artiklarInkopSum = summa(
     job.artiklar.map((a) => radBelopp(a.inkopspris || 0, a.antal)),
@@ -778,9 +790,7 @@ export function beräknaFaktura(job: Prisunderlag) {
     : summary.totalExklMoms;
   // Omvänd byggmoms: köparen redovisar momsen, fakturan har ingen
   const omvandMoms = Boolean(job.omvandMoms);
-  const moms = omvandMoms
-    ? 0
-    : avrundaTillOre(exklMoms * (MOMS_PROCENT / 100));
+  const moms = omvandMoms ? 0 : avrundaTillOre(exklMoms * (MOMS_PROCENT / 100));
   const totalInklMoms = avrundaTillOre(exklMoms + moms);
 
   // ROT räknas bara på arbete som står på fakturan: den löpande arbetstiden,
@@ -790,9 +800,10 @@ export function beräknaFaktura(job: Prisunderlag) {
   const arbetskostnad = arFastPris
     ? avrundaTillOre(job.fastPrisArbete ?? 0)
     : summary.arbetstidSum;
-  const rotUnderlag = job.rotAvdrag && !omvandMoms
-    ? avrundaTillOre(arbetskostnad * (1 + MOMS_PROCENT / 100))
-    : 0;
+  const rotUnderlag =
+    job.rotAvdrag && !omvandMoms
+      ? avrundaTillOre(arbetskostnad * (1 + MOMS_PROCENT / 100))
+      : 0;
   const rotAvdrag = avrundaTillOre(rotUnderlag * (ROT_PROCENT / 100));
 
   // Att betala avrundas till hela kronor. Skillnaden står som öresutjämning,

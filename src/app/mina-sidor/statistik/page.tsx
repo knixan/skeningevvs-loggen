@@ -17,9 +17,7 @@ type Props = {
 export default function StatistikPage({ searchParams }: Props) {
   return (
     <Sida bredd="bred">
-      <Suspense
-        fallback={<SidLaddar />}
-      >
+      <Suspense fallback={<SidLaddar />}>
         <StatistikInnehall searchParams={searchParams} />
       </Suspense>
     </Sida>

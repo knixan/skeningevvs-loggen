@@ -73,10 +73,10 @@ export function SkapaJobbKnapp({
             Gör om offert {offertnummer} till jobb?
           </AlertDialogTitle>
           <AlertDialogDescription>
-            Ett nytt jobb skapas med offertens kund, priser, artiklar och
-            övriga kostnader, och offerten markeras som accepterad. Den
-            beräknade arbetstiden och körsträckan blir inte loggad tid – den
-            står som en anteckning på jobbet.
+            Ett nytt jobb skapas med offertens kund, priser, artiklar och övriga
+            kostnader, och offerten markeras som accepterad. Den beräknade
+            arbetstiden och körsträckan blir inte loggad tid – den står som en
+            anteckning på jobbet.
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
@@ -126,9 +126,8 @@ export function TaBortOffertKnapp({
         <AlertDialogHeader>
           <AlertDialogTitle>Ta bort offert {offertnummer}?</AlertDialogTitle>
           <AlertDialogDescription>
-            Offerten och dess rader tas bort. Ett jobb som skapats från
-            offerten finns kvar. Offertnumret återanvänds inte. Åtgärden kan
-            inte ångras.
+            Offerten och dess rader tas bort. Ett jobb som skapats från offerten
+            finns kvar. Offertnumret återanvänds inte. Åtgärden kan inte ångras.
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>

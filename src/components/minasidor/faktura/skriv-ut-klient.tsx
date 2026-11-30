@@ -237,8 +237,8 @@ export default function SkrivUtKlient({
                     </AlertDialogTitle>
                     <AlertDialogDescription>
                       En kreditfaktura med nästa fakturanummer (just nu{" "}
-                      {nastaFakturanummer}) och negativa belopp utfärdas och
-                      tar ut den här fakturan. Jobbet blir ofakturerat och kan
+                      {nastaFakturanummer}) och negativa belopp utfärdas och tar
+                      ut den här fakturan. Jobbet blir ofakturerat och kan
                       faktureras på nytt med ett nytt nummer.
                       {faktura.rotAvdrag &&
                         " Har Skatteverket redan betalat ut ROT-avdraget ska det betalas tillbaka."}{" "}
@@ -287,18 +287,18 @@ export default function SkrivUtKlient({
                   <AlertDialogDescription>
                     {harNummerUtanSparadFaktura ? (
                       <>
-                        Fakturan sparas som den ser ut nu, med dagens datum
-                        som fakturadatum. Därefter ändras den inte, även om
-                        jobbet, kunden eller företagsuppgifterna ändras.
+                        Fakturan sparas som den ser ut nu, med dagens datum som
+                        fakturadatum. Därefter ändras den inte, även om jobbet,
+                        kunden eller företagsuppgifterna ändras.
                       </>
                     ) : (
                       <>
                         Fakturan får nästa lediga fakturanummer (just nu{" "}
                         {nastaFakturanummer}) och jobbet markeras som
-                        fakturerat. Fakturan sparas som den ser ut nu och
-                        ändras inte efteråt – blir något fel får den
-                        krediteras. Ett utfärdat fakturanummer kan inte ändras
-                        eller återanvändas.
+                        fakturerat. Fakturan sparas som den ser ut nu och ändras
+                        inte efteråt – blir något fel får den krediteras. Ett
+                        utfärdat fakturanummer kan inte ändras eller
+                        återanvändas.
                       </>
                     )}
                   </AlertDialogDescription>

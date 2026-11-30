@@ -78,7 +78,10 @@ export function FormSubsection({
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <h3 className="flex items-center gap-2 text-sm font-semibold">
-            <Icon className="size-4 shrink-0 text-muted-foreground" aria-hidden />
+            <Icon
+              className="size-4 shrink-0 text-muted-foreground"
+              aria-hidden
+            />
             {title}
           </h3>
           {description && (
@@ -270,7 +273,11 @@ export function forstaFormularFel(fel: FieldErrors): string | undefined {
   for (const [nyckel, varde] of Object.entries(fel)) {
     // `ref` pekar på DOM-elementet – gå aldrig in i det
     if (nyckel === "ref" || !varde || typeof varde !== "object") continue;
-    if ("message" in varde && typeof varde.message === "string" && varde.message)
+    if (
+      "message" in varde &&
+      typeof varde.message === "string" &&
+      varde.message
+    )
       return varde.message;
     const djupare = forstaFormularFel(varde as FieldErrors);
     if (djupare) return djupare;

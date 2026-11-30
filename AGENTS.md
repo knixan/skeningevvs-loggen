@@ -40,6 +40,9 @@ En vanlig Next.js-app (inte monorepo), npm som pakethanterare.
 - **`prisma/schema.prisma`** – auth-tabeller (User/Session/Account/Verification) + Company, Customer, Job, jobbets underrader (Article, Trip, WorkSession, JobImage, OvrigKostnad), Faktura (sparade fakturor och kreditfakturor), Uppladdning (registrerade filer) och Offert med egna rader (OffertArtikel, OffertKostnad).
 - **`vercel.json`** – funktionsregion (`lhr1`, nära Neon i London) och cron för städning av uppladdningar.
 - **`next.config.ts`** – säkerhetsheaders (CSP m.fl.) och bildadresser. Bara den egna UploadThing-appen (`<app-id>.ufs.sh`, läses ur `UPLOADTHING_TOKEN`) är tillåten.
+- **Tester** (Vitest, `vitest.config.mts`) – `*.test.ts` bredvid filen de testar, t.ex. `src/lib/job-schema.test.ts` och `src/lib/faktura.test.ts`. Bara ren logik: ingen databas, inga komponenter. Förväntade belopp skrivs som handräknade siffror – räkna aldrig fram dem med samma formel som koden.
+- **Prettier** – `.prettierrc.json` (standardinställningar, LF). `.prettierignore` undantar bl.a. `prisma/migrations/` och `scripts/testdata.mjs`. `.gitattributes` checkar ut allt med LF, även på Windows.
+- **`.github/workflows/ci.yml`** – kör typkontroll, lint, tester och formatkontroll på varje push och pull request. **Vercel väntar inte på CI** – en push till `skeningevvs main` driftsätts även om CI blir rött.
 
 ## Domänregler (påverkar pengar och säkerhet)
 
@@ -92,7 +95,7 @@ En vanlig Next.js-app (inte monorepo), npm som pakethanterare.
 
 Följande bryter mot reglerna ovan i dagens kod. Ny kod ska följa reglerna; fixa de gamla bristerna bara när uppgiften gäller dem.
 
-- Inga tester, ingen Prettier och ingen CI.
+- Inga kända just nu. Testerna täcker bara ren logik i `src/lib/` – server actions, läsningar och UI är fortfarande otestade.
 
 ## Dokumentation – gissa inte
 
@@ -115,8 +118,11 @@ Versionerna är nyare än det du lärt dig. Slå upp i dokumentationen innan du 
 
 ```bash
 npm run dev              # port 3000
-npx tsc --noEmit         # typkontroll (det finns inget eget skript)
+npm run typecheck        # next typegen + tsc --noEmit
 npm run lint
+npm test                 # Vitest, en gång (npm run test:watch = bevakar ändringar)
+npm run format           # Prettier skriver om filerna
+npm run format:check     # Prettier kontrollerar bara (körs i CI)
 npm run build            # prisma generate + next build
 
 # Databas – använder DATABASE_URL i .env
@@ -127,8 +133,8 @@ npx prisma studio
 
 ## Klart betyder
 
-1. `npx tsc --noEmit` och `npm run lint` går igenom. Kör `npm run build` vid ändringar i routes, konfig, beroenden eller Prisma-schemat.
-2. Ändringar i beräkningar (belopp, moms, ROT, fakturanummer) är kontrollräknade för hand med ett konkret exempel i sammanfattningen – tills det finns tester.
+1. `npm run typecheck`, `npm run lint`, `npm test` och `npm run format:check` går igenom (samma som CI). Kör `npm run format` om formatkontrollen klagar. Kör `npm run build` vid ändringar i routes, konfig, beroenden eller Prisma-schemat.
+2. Ändringar i beräkningar (belopp, moms, ROT, fakturanummer) har ett test med ett handräknat exempel (i `src/lib/*.test.ts`), och exemplet står också i sammanfattningen. Ändras en befintlig förväntad siffra i ett test: säg det och förklara varför.
 3. Ändringar i UI: säg tydligt vad du **inte** har kunnat testa (t.ex. inloggade sidor, PDF, uppladdning).
 4. Kanban är uppdaterad (se nedan).
 5. Du har skrivit ett commit-meddelande.
@@ -178,12 +184,12 @@ GitHub Project 23 (`knixan`, "Skeninge VVS Loggen"), repo `skeningevvs/skeningev
 - Skriv kortets body i en fil och använd `--body-file` (långa heredocs i bash går sönder).
 - Flytta inte kort, skapa inte kort och stäng inte issues utan att användaren har bett om kanban-uppdatering eller att det ingår i uppgiften.
 
-| Vad           | ID                                                                                                                     |
-| ------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| Projekt       | `PVT_kwHODHG13M4Bsg8d`                                                                                                 |
+| Vad           | ID                                                                                                               |
+| ------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Projekt       | `PVT_kwHODHG13M4Bsg8d`                                                                                           |
 | Status-fält   | `PVTSSF_lAHODHG13M4Bsg8dzhquxFU` – Backlog `f75ad846`, Later `61e4505c`, In progress `47fc9ee4`, Done `98236657` |
-| Priority-fält | `PVTSSF_lAHODHG13M4Bsg8dzhquxVA` – P0 `79628723`, P1 `0a877460`, P2 `da944a9c`                                         |
-| Size-fält     | `PVTSSF_lAHODHG13M4Bsg8dzhquxVI` – XS `6c6483d2`, S `f784b110`, M `7515a9f1`, L `817d0097`, XL `db339eb2`             |
+| Priority-fält | `PVTSSF_lAHODHG13M4Bsg8dzhquxVA` – P0 `79628723`, P1 `0a877460`, P2 `da944a9c`                                   |
+| Size-fält     | `PVTSSF_lAHODHG13M4Bsg8dzhquxVI` – XS `6c6483d2`, S `f784b110`, M `7515a9f1`, L `817d0097`, XL `db339eb2`        |
 
 ```bash
 gh issue create -R skeningevvs/skeningevvs-loggen --title "…" --body-file kort.md

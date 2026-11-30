@@ -35,8 +35,7 @@ async function FakturorInnehall({ searchParams }: Props) {
   const innevarande = Number(idag.slice(0, 4));
   const sp = await searchParams;
   const arParam = Array.isArray(sp.ar) ? sp.ar[0] : sp.ar;
-  const ar =
-    arParam && /^\d{4}$/.test(arParam) ? Number(arParam) : innevarande;
+  const ar = arParam && /^\d{4}$/.test(arParam) ? Number(arParam) : innevarande;
 
   const [fakturor, arMedFakturor] = await Promise.all([
     getFakturor(ar),

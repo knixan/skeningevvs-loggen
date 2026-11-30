@@ -9,9 +9,7 @@ import CompanySettingsForm from "@/components/minasidor/foretag/company-settings
 export default function ForetagsuppgifterPage() {
   return (
     <Sida>
-      <Suspense
-        fallback={<SidLaddar />}
-      >
+      <Suspense fallback={<SidLaddar />}>
         <ForetagInnehall />
       </Suspense>
     </Sida>

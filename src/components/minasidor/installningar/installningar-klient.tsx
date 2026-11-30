@@ -103,42 +103,42 @@ function BytLosenordForm() {
 
   return (
     <FormSection icon={KeyRound} title="Byt lösenord">
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <Field label="Nuvarande lösenord" htmlFor="nuvarande">
-            <Input
-              id="nuvarande"
-              type="password"
-              autoComplete="current-password"
-              value={nuvarandeLosenord}
-              onChange={(e) => setNuvarandeLosenord(e.target.value)}
-              required
-            />
-          </Field>
-          <Field label="Nytt lösenord" htmlFor="nytt">
-            <Input
-              id="nytt"
-              type="password"
-              autoComplete="new-password"
-              value={nyttLosenord}
-              onChange={(e) => setNyttLosenord(e.target.value)}
-              required
-            />
-            <p className="text-xs text-muted-foreground">Minst 8 tecken</p>
-          </Field>
-          <Field label="Bekräfta nytt lösenord" htmlFor="bekrafta">
-            <Input
-              id="bekrafta"
-              type="password"
-              autoComplete="new-password"
-              value={bekraftaLosenord}
-              onChange={(e) => setBekraftaLosenord(e.target.value)}
-              required
-            />
-          </Field>
-          <Button type="submit" disabled={isPending}>
-            {isPending ? "Sparar..." : "Byt lösenord"}
-          </Button>
-        </form>
+      <form onSubmit={handleSubmit} className="space-y-4">
+        <Field label="Nuvarande lösenord" htmlFor="nuvarande">
+          <Input
+            id="nuvarande"
+            type="password"
+            autoComplete="current-password"
+            value={nuvarandeLosenord}
+            onChange={(e) => setNuvarandeLosenord(e.target.value)}
+            required
+          />
+        </Field>
+        <Field label="Nytt lösenord" htmlFor="nytt">
+          <Input
+            id="nytt"
+            type="password"
+            autoComplete="new-password"
+            value={nyttLosenord}
+            onChange={(e) => setNyttLosenord(e.target.value)}
+            required
+          />
+          <p className="text-xs text-muted-foreground">Minst 8 tecken</p>
+        </Field>
+        <Field label="Bekräfta nytt lösenord" htmlFor="bekrafta">
+          <Input
+            id="bekrafta"
+            type="password"
+            autoComplete="new-password"
+            value={bekraftaLosenord}
+            onChange={(e) => setBekraftaLosenord(e.target.value)}
+            required
+          />
+        </Field>
+        <Button type="submit" disabled={isPending}>
+          {isPending ? "Sparar..." : "Byt lösenord"}
+        </Button>
+      </form>
     </FormSection>
   );
 }

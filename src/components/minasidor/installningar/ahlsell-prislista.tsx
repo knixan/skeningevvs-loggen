@@ -44,7 +44,11 @@ export type AhlsellStatus = {
 
 const tal = (n: number) => n.toLocaleString("sv-SE");
 
-export default function AhlsellPrislista({ status }: { status: AhlsellStatus }) {
+export default function AhlsellPrislista({
+  status,
+}: {
+  status: AhlsellStatus;
+}) {
   return (
     <FormSection
       icon={Store}
@@ -124,7 +128,9 @@ function InlasningForm({ status }: { status: AhlsellStatus }) {
         // Finns samma artikel i flera filer gäller den första.
         const sedda = new Set<string>();
         for (const fil of grundFiler) {
-          const grund = tolkaBerakningsgrund(avkodaAnsi(await fil.arrayBuffer()));
+          const grund = tolkaBerakningsgrund(
+            avkodaAnsi(await fil.arrayBuffer()),
+          );
           if (grund.artiklar.length === 0) {
             toast.error(
               `Hittade inga artiklar i ${fil.name}. Är det beräkningsgrunden (textfil) från Ahlsell?`,
@@ -153,7 +159,9 @@ function InlasningForm({ status }: { status: AhlsellStatus }) {
         const sparade = await hamtaSparadeGrundpriser();
         if (!sparade) return;
         if (sparade.length === 0) {
-          toast.error("Den sparade prislistan är tom – välj beräkningsgrunden också");
+          toast.error(
+            "Den sparade prislistan är tom – välj beräkningsgrunden också",
+          );
           return;
         }
         grundartiklar = sparade;
@@ -172,10 +180,16 @@ function InlasningForm({ status }: { status: AhlsellStatus }) {
         const del = rader.slice(i, i + AHLSELL_DELSTORLEK);
         const res = await sparaAhlsellDel(start.importId, del);
         if (!res.ok) {
-          toast.error(`${res.error}. Den tidigare prislistan gäller fortfarande.`);
+          toast.error(
+            `${res.error}. Den tidigare prislistan gäller fortfarande.`,
+          );
           return;
         }
-        setFramsteg({ fas: "sparar", klara: i + del.length, totalt: rader.length });
+        setFramsteg({
+          fas: "sparar",
+          klara: i + del.length,
+          totalt: rader.length,
+        });
       }
 
       const klar = await slutforAhlsellImport(start.importId, {
@@ -208,7 +222,11 @@ function InlasningForm({ status }: { status: AhlsellStatus }) {
   }
 
   function taBort() {
-    if (!confirm("Ta bort den inlästa Ahlsell-prislistan? Artiklar som redan ligger på jobb påverkas inte.")) {
+    if (
+      !confirm(
+        "Ta bort den inlästa Ahlsell-prislistan? Artiklar som redan ligger på jobb påverkas inte.",
+      )
+    ) {
       return;
     }
     startTaBort(async () => {
@@ -223,7 +241,8 @@ function InlasningForm({ status }: { status: AhlsellStatus }) {
   }
 
   const slutdatum = formateraAvtalsdatum(status.avtalSlutdatum);
-  const avtalUtgatt = status.avtalInlast && slutdatum !== "" && slutdatum < idag();
+  const avtalUtgatt =
+    status.avtalInlast && slutdatum !== "" && slutdatum < idag();
 
   return (
     <FormSubsection
@@ -249,7 +268,9 @@ function InlasningForm({ status }: { status: AhlsellStatus }) {
               <dt className="text-muted-foreground">Beräkningsgrund</dt>
               <dd className="break-all">
                 {status.grundFilnamn.length > 0
-                  ? status.grundFilnamn.map((namn, i) => <div key={i}>{namn}</div>)
+                  ? status.grundFilnamn.map((namn, i) => (
+                      <div key={i}>{namn}</div>
+                    ))
                   : "inläst"}
               </dd>
               <dt className="text-muted-foreground">Avtalsfil</dt>
@@ -285,7 +306,8 @@ function InlasningForm({ status }: { status: AhlsellStatus }) {
             onChange={(e) => setGrundFiler(Array.from(e.target.files ?? []))}
           />
           <p className="text-xs text-muted-foreground">
-            Har du flera filer (t.ex. VVS och isolering)? Markera alla på en gång.
+            Har du flera filer (t.ex. VVS och isolering)? Markera alla på en
+            gång.
           </p>
         </Field>
         <Field label="Avtalsfil" htmlFor="ahlsell-avtal">
@@ -303,15 +325,18 @@ function InlasningForm({ status }: { status: AhlsellStatus }) {
       <div className="flex gap-2.5 rounded-lg border border-sky-200 bg-sky-50 px-4 py-3 text-xs text-sky-950">
         <Info className="size-4 shrink-0 mt-px" aria-hidden />
         <div className="space-y-1">
-          <p className="font-medium">Kom ihåg att läsa in nya filer när något ändras</p>
+          <p className="font-medium">
+            Kom ihåg att läsa in nya filer när något ändras
+          </p>
           <p>
-            När avtalet förnyas, ändras eller går ut: beställ en ny avtalsfil och
-            läs in den här. Det räcker att välja avtalsfilen – den ersätter det
-            gamla avtalet och grundpriserna ligger kvar. När Ahlsell ändrar sina
-            priser (t.ex. vid årsskiftet) behövs en ny beräkningsgrund; välj då
-            alla filerna med beräkningsgrund och avtalsfilen. En ny
-            beräkningsgrund ersätter hela den gamla listan – filer du inte väljer
-            igen försvinner. Du behöver inte ta bort den gamla listan först.
+            När avtalet förnyas, ändras eller går ut: beställ en ny avtalsfil
+            och läs in den här. Det räcker att välja avtalsfilen – den ersätter
+            det gamla avtalet och grundpriserna ligger kvar. När Ahlsell ändrar
+            sina priser (t.ex. vid årsskiftet) behövs en ny beräkningsgrund;
+            välj då alla filerna med beräkningsgrund och avtalsfilen. En ny
+            beräkningsgrund ersätter hela den gamla listan – filer du inte
+            väljer igen försvinner. Du behöver inte ta bort den gamla listan
+            först.
           </p>
         </div>
       </div>
@@ -319,7 +344,11 @@ function InlasningForm({ status }: { status: AhlsellStatus }) {
       <div className="flex flex-wrap items-center gap-3">
         <Button type="button" onClick={lasIn} disabled={laser || !kanLasaIn}>
           <Upload className="h-4 w-4" />
-          {laser ? "Läser in..." : endastAvtal ? "Läs in avtal" : "Läs in prislista"}
+          {laser
+            ? "Läser in..."
+            : endastAvtal
+              ? "Läs in avtal"
+              : "Läs in prislista"}
         </Button>
         {status.importeradVid && !laser && (
           <Button
@@ -348,8 +377,9 @@ function InlasningForm({ status }: { status: AhlsellStatus }) {
             />
           </div>
           <p className="text-xs text-muted-foreground">
-            {framsteg.fas === "hamtar" ? "Hämtar" : "Sparar"} {tal(framsteg.klara)} av{" "}
-            {tal(framsteg.totalt)} artiklar – stäng inte sidan.
+            {framsteg.fas === "hamtar" ? "Hämtar" : "Sparar"}{" "}
+            {tal(framsteg.klara)} av {tal(framsteg.totalt)} artiklar – stäng
+            inte sidan.
           </p>
         </div>
       )}

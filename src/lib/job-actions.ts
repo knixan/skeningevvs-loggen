@@ -97,7 +97,8 @@ async function egnaUppladdningar(
   if (filer.some((f) => !kanda.has(f.key))) {
     return {
       ok: false,
-      error: "En bild hittades inte bland dina uppladdningar. Ladda upp den igen.",
+      error:
+        "En bild hittades inte bland dina uppladdningar. Ladda upp den igen.",
     };
   }
   return {
@@ -323,7 +324,8 @@ export async function updateCustomer(id: string, data: CustomerInput) {
     }),
   );
   if (!sparat.ok) return sparat;
-  if (sparat.data.count === 0) return { ok: false, error: "Kund hittades inte" };
+  if (sparat.data.count === 0)
+    return { ok: false, error: "Kund hittades inte" };
 
   revalidatePath("/mina-sidor");
   revalidatePath("/mina-sidor/kunder");
@@ -405,7 +407,11 @@ export async function laddaFlerJobb(sokning: {
     });
   } catch (err) {
     console.error("Kunde inte ladda fler jobb:", err);
-    return { jobs: [], nextCursor: cursor.data, error: "Kunde inte ladda fler jobb. Försök igen." };
+    return {
+      jobs: [],
+      nextCursor: cursor.data,
+      error: "Kunde inte ladda fler jobb. Försök igen.",
+    };
   }
 }
 
@@ -448,7 +454,11 @@ export async function createJob(input: JobInput, bilder: Fil[] = []) {
   return { ok: true as const };
 }
 
-export async function updateJob(id: string, input: JobInput, bilder: Fil[] = []) {
+export async function updateJob(
+  id: string,
+  input: JobInput,
+  bilder: Fil[] = [],
+) {
   const ctx = await requireExistingCompany();
   if ("error" in ctx) return ctx;
   const { company } = ctx;
@@ -474,7 +484,10 @@ export async function updateJob(id: string, input: JobInput, bilder: Fil[] = [])
           arbetspass: true,
           images: true,
           ovrigaKostnader: true,
-          fakturor: { where: GALLANDE_FAKTURA, select: { fakturanummer: true } },
+          fakturor: {
+            where: GALLANDE_FAKTURA,
+            select: { fakturanummer: true },
+          },
         },
       }),
   );
@@ -603,7 +616,11 @@ export async function updateJob(id: string, input: JobInput, bilder: Fil[] = [])
                 data: { datum: new Date(w.datum), timmar: w.timmar },
               })
             : prisma.workSession.create({
-                data: { jobId: jid, datum: new Date(w.datum), timmar: w.timmar },
+                data: {
+                  jobId: jid,
+                  datum: new Date(w.datum),
+                  timmar: w.timmar,
+                },
               }),
         ),
         // Övriga kostnader
@@ -787,7 +804,11 @@ async function reserveraFakturanummer(
 function fakturaRad(
   companyId: string,
   faktura: FakturaData & { fakturanummer: number },
-  koppling: { jobId: string | null; customerId: string | null; krediterarId?: string },
+  koppling: {
+    jobId: string | null;
+    customerId: string | null;
+    krediterarId?: string;
+  },
 ): Prisma.FakturaUncheckedCreateInput {
   return {
     companyId,
@@ -865,7 +886,8 @@ export async function utfardaFaktura(
           // Jobb som fick ett nummer innan fakturor sparades behåller det och
           // får nu sin sparade faktura.
           const nummer =
-            jobb.fakturanummer ?? (await reserveraFakturanummer(tx, company.id));
+            jobb.fakturanummer ??
+            (await reserveraFakturanummer(tx, company.id));
 
           const faktura = skapaFakturaData(jobbet, foretaget, {
             fakturanummer: nummer,
@@ -922,7 +944,9 @@ export async function krediteraFaktura(
       prisma.$transaction(
         async (
           tx,
-        ): Promise<{ nummer: number; id: string; jobId: string | null } | { fel: string }> => {
+        ): Promise<
+          { nummer: number; id: string; jobId: string | null } | { fel: string }
+        > => {
           const rader = await tx.$queryRaw<{ id: string }[]>`
             SELECT id FROM faktura
             WHERE id = ${id.data} AND "companyId" = ${company.id}
@@ -1007,16 +1031,14 @@ export async function deleteUploadedImage(key: string) {
   const nyckel = z.string().min(1).max(200).safeParse(key);
   if (!nyckel.success) return { ok: false, error: "Otillåten åtgärd" };
 
-  const hamtat = await medFelhantering(
-    "Kunde inte radera bilden.",
-    () =>
-      Promise.all([
-        prisma.uppladdning.findFirst({
-          where: { key: nyckel.data, companyId: company.id },
-          select: { anvand: true },
-        }),
-        prisma.jobImage.count({ where: { key: nyckel.data } }),
-      ]),
+  const hamtat = await medFelhantering("Kunde inte radera bilden.", () =>
+    Promise.all([
+      prisma.uppladdning.findFirst({
+        where: { key: nyckel.data, companyId: company.id },
+        select: { anvand: true },
+      }),
+      prisma.jobImage.count({ where: { key: nyckel.data } }),
+    ]),
   );
   if (!hamtat.ok) return hamtat;
   const [uppladdning, somJobbild] = hamtat.data;

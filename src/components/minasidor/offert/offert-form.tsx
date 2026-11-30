@@ -246,10 +246,7 @@ export default function OffertForm({
 
         {/* 2. Material */}
         <FormSection icon={Package} title="Material">
-          <ArtiklarFalt
-            materialPaslag={materialPaslag}
-            summering={summering}
-          />
+          <ArtiklarFalt materialPaslag={materialPaslag} summering={summering} />
           <OvrigaKostnaderFalt />
         </FormSection>
 
@@ -308,10 +305,7 @@ export default function OffertForm({
             </div>
           </FormSubsection>
 
-          <FormSubsection
-            icon={Receipt}
-            title="Fast pris och ROT"
-          >
+          <FormSubsection icon={Receipt} title="Fast pris och ROT">
             <div className="space-y-3">
               <ToggleRow
                 id="fast-pris"
@@ -512,7 +506,10 @@ export default function OffertForm({
             <Link
               href={avbrytHref}
               onClick={(e) => {
-                if (isDirty && !window.confirm("Vill du lämna utan att spara?")) {
+                if (
+                  isDirty &&
+                  !window.confirm("Vill du lämna utan att spara?")
+                ) {
                   e.preventDefault();
                 }
               }}

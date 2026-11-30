@@ -98,4 +98,3 @@ export const mobilmenyItems = navItems.filter((i) => i.iMobilmeny);
 
 /** Sidorna som är ikoner i toppraden på mobilen. */
 export const toppradItems = navItems.filter((i) => !i.iMobilmeny);
-

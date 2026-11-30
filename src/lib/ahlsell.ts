@@ -66,7 +66,10 @@ function heltal(s: string): number {
 
 /** Artikelnummer jämförs utan inledande nollor, ifall filerna fyller ut olika. */
 export function artikelnyckel(artikelnr: string): string {
-  return artikelnr.trim().replace(/^0+(?=.)/, "").toUpperCase();
+  return artikelnr
+    .trim()
+    .replace(/^0+(?=.)/, "")
+    .toUpperCase();
 }
 
 // ------------------------------------------------------------
@@ -183,8 +186,7 @@ export function rabattsats(
   const spec = avtalArtikel
     ? avtalArtikel.specrabatt
     : (avtalKlass?.specrabatt ?? 0);
-  const kedje =
-    avtalKlass?.kedjerabattkod === "J" ? avtalKlass.kedjerabatt : 0;
+  const kedje = avtalKlass?.kedjerabattkod === "J" ? avtalKlass.kedjerabatt : 0;
   const klass = avtalKlass?.rabatt ?? 0;
 
   if (spec > 0) return spec;
@@ -229,8 +231,16 @@ export function beraknaPrislista(
 export function prisvarning(materialklass: string): string | null {
   const mk = materialklass.toUpperCase();
   const dagspris = [
-    "C11", "C24", "C51", "C54",
-    "PAA10", "PAA11", "PAA13", "PAA14", "PAA15", "PAB10",
+    "C11",
+    "C24",
+    "C51",
+    "C54",
+    "PAA10",
+    "PAA11",
+    "PAA13",
+    "PAA14",
+    "PAA15",
+    "PAB10",
   ];
   if (dagspris.some((k) => mk.startsWith(k))) return "Dagspris";
   if (/^PJ[A-L]/.test(mk)) return "Pris justeras periodvis";

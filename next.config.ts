@@ -12,7 +12,9 @@ function uploadthingAppId(): string | null {
   if (!token) return null;
   try {
     const { appId } = JSON.parse(Buffer.from(token, "base64").toString("utf8"));
-    return typeof appId === "string" && /^[a-z0-9]+$/i.test(appId) ? appId : null;
+    return typeof appId === "string" && /^[a-z0-9]+$/i.test(appId)
+      ? appId
+      : null;
   } catch {
     return null;
   }

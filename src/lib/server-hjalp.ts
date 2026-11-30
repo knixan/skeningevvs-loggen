@@ -98,7 +98,10 @@ export async function requireSession(): Promise<{ userId: string } | Fel> {
     return { userId: session.user.id };
   } catch (err) {
     console.error("Kunde inte hämta sessionen:", err);
-    return { ok: false, error: "Kunde inte kontrollera inloggningen. Försök igen." };
+    return {
+      ok: false,
+      error: "Kunde inte kontrollera inloggningen. Försök igen.",
+    };
   }
 }
 

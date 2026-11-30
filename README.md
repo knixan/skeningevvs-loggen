@@ -6,8 +6,6 @@ The app was built privately for Skeninge VVS. The source code is public as part 
 
 ## Screenshots
 
-
-
 ## Features
 
 - **Jobs**: log articles, miscellaneous costs, trips, work hours, photos, fixed or itemized pricing, status (not started / in progress / done), invoicing and payment status, follow-up flag with date, and internal notes that never appear on the invoice
@@ -31,6 +29,7 @@ The app was built privately for Skeninge VVS. The source code is public as part 
 - [react-hook-form](https://react-hook-form.com/) + [zod](https://zod.dev/) for forms and validation
 - [@react-pdf/renderer](https://react-pdf.org/) for invoice and quote PDFs
 - [UploadThing](https://uploadthing.com/) for file uploads
+- [Vitest](https://vitest.dev/) for unit tests, [Prettier](https://prettier.io/) for formatting, and GitHub Actions for CI
 
 ## Skills demonstrated
 
@@ -40,6 +39,7 @@ The app was built privately for Skeninge VVS. The source code is public as part 
 - **Domain modelling for Swedish invoicing:** VAT, ROT tax deduction, reverse-charge VAT for construction, rounding to whole kronor, and invoices that are never changed once issued (stored as snapshots and corrected with credit notes, as Swedish bookkeeping law requires)
 - **Forms and UI:** react-hook-form + zod, Tailwind CSS and shadcn/ui, and a mobile-first layout built for use on a phone at the job site
 - **Documents and data:** invoice and quote PDFs with react-pdf, CSV export, and import of a wholesaler's price files
+- **Testing and CI:** unit tests for the invoice calculations (VAT, ROT, rounding, credit notes) with hand-checked expected amounts, and a GitHub Actions workflow that runs type checking, linting, tests and a formatting check on every push
 - **Deployment and operations:** Vercel hosting, a scheduled cron job, and a Neon Postgres database in the same region
 - **Working with AI coding agents:** project rules for AI assistants in [AGENTS.md](AGENTS.md), so that generated code follows the same domain and security rules
 
@@ -74,15 +74,20 @@ Open [http://localhost:3000](http://localhost:3000), go to `/registrera` and cre
 
 ## Scripts
 
-| Command               | Description                              |
-| --------------------- | ----------------------------------------- |
-| `npm run dev`          | Starts the dev server (Turbopack)         |
-| `npm run build`        | Generates the Prisma client and builds the app |
-| `npm run start`        | Starts the built app                      |
-| `npm run lint`         | Runs ESLint                               |
-| `npm run db:migrate`   | Runs Prisma migrations against the database |
-| `npm run testdata`     | Adds made-up test customers, jobs, quotes and issued invoices (ids start with `testdata-`). The invoices take numbers from the real series |
-| `npm run testdata:ta-bort` | Removes all test data – run before the app is used for real |
+| Command                    | Description                                                                                                                                |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `npm run dev`              | Starts the dev server (Turbopack)                                                                                                          |
+| `npm run build`            | Generates the Prisma client and builds the app                                                                                             |
+| `npm run start`            | Starts the built app                                                                                                                       |
+| `npm run lint`             | Runs ESLint                                                                                                                                |
+| `npm run typecheck`        | Generates Next.js route types and runs `tsc --noEmit`                                                                                      |
+| `npm test`                 | Runs the unit tests (Vitest) for invoice and price calculations                                                                            |
+| `npm run test:watch`       | Runs the tests in watch mode                                                                                                               |
+| `npm run format`           | Formats the code with Prettier                                                                                                             |
+| `npm run format:check`     | Checks formatting without changing files (used in CI)                                                                                      |
+| `npm run db:migrate`       | Runs Prisma migrations against the database                                                                                                |
+| `npm run testdata`         | Adds made-up test customers, jobs, quotes and issued invoices (ids start with `testdata-`). The invoices take numbers from the real series |
+| `npm run testdata:ta-bort` | Removes all test data – run before the app is used for real                                                                                |
 
 ## Structure
 

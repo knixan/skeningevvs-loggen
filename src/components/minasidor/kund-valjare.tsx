@@ -78,7 +78,9 @@ export default function KundValjare({
     return (
       <div className="flex items-center justify-between gap-2 rounded-lg border bg-muted/40 px-4 py-3">
         <div className="min-w-0 space-y-0.5">
-          <p className="truncate font-medium text-sm">{kundensNamn(valdKund)}</p>
+          <p className="truncate font-medium text-sm">
+            {kundensNamn(valdKund)}
+          </p>
           <p className="truncate text-xs text-muted-foreground">
             {valdKund.typ === "foretag" && valdKund.kontaktperson
               ? `${valdKund.kontaktperson} · `

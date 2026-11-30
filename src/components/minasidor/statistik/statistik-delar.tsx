@@ -97,8 +97,8 @@ export function JobbStatusKort({ status }: { status: Statistik["status"] }) {
       <CardHeader>
         <CardTitle>Jobben</CardTitle>
         <CardDescription>
-          {antal(totalt, "jobb", "jobb")}, vart och ett i det senaste steget
-          det har nått
+          {antal(totalt, "jobb", "jobb")}, vart och ett i det senaste steget det
+          har nått
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -310,8 +310,8 @@ export function ArsTabell({
       <CardHeader>
         <CardTitle>År för år</CardTitle>
         <CardDescription>
-          Utfärdade fakturor per år, exkl. moms. ROT-avdraget är det som
-          begärs från Skatteverket.
+          Utfärdade fakturor per år, exkl. moms. ROT-avdraget är det som begärs
+          från Skatteverket.
         </CardDescription>
       </CardHeader>
       <CardContent className="overflow-x-auto px-0">

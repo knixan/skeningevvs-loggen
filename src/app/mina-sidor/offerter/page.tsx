@@ -13,9 +13,7 @@ import OffertLista from "@/components/minasidor/offert/offert-lista";
 export default function OfferterPage() {
   return (
     <Sida bredd="normal">
-      <Suspense
-        fallback={<SidLaddar />}
-      >
+      <Suspense fallback={<SidLaddar />}>
         <OfferterInnehall />
       </Suspense>
     </Sida>

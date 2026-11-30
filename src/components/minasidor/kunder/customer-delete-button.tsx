@@ -59,8 +59,8 @@ export default function CustomerDeleteButton({
           <AlertDialogDescription>
             Du håller på att ta bort{" "}
             <span className="font-medium text-foreground">{namn}</span>. Kundens
-            jobb och offerter finns kvar men förlorar sin kundkoppling. En kund med
-            fakturerade jobb kan inte tas bort. Åtgärden kan inte ångras.
+            jobb och offerter finns kvar men förlorar sin kundkoppling. En kund
+            med fakturerade jobb kan inte tas bort. Åtgärden kan inte ångras.
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>

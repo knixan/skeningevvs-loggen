@@ -143,7 +143,9 @@ export async function slutforAhlsellImport(
         ahlsellAvtalSlutdatum: meta.data.avtalSlutdatum,
         // undefined = fältet lämnas orört
         ahlsellGrundFilnamn: meta.data.grundFilnamn ?? undefined,
-        ahlsellAvtalFilnamn: meta.data.avtalInlast ? meta.data.avtalFilnamn : "",
+        ahlsellAvtalFilnamn: meta.data.avtalInlast
+          ? meta.data.avtalFilnamn
+          : "",
       },
     });
   } catch {
@@ -227,7 +229,10 @@ export async function hamtaAhlsellGrundpriser(
     });
     return { ok: true as const, importId: aktiv, rader };
   } catch {
-    return { ok: false as const, error: "Kunde inte läsa den sparade prislistan" };
+    return {
+      ok: false as const,
+      error: "Kunde inte läsa den sparade prislistan",
+    };
   }
 }
 

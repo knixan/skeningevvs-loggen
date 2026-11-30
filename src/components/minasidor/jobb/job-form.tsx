@@ -269,564 +269,577 @@ export default function JobForm({
     // vid fältet – webbläsarens egna bubblor (t.ex. för step) stoppar inte.
     // FormProvider: artikel- och kostnadsraderna läser formuläret därifrån.
     <FormProvider {...form}>
-    <form
-      ref={formRef}
-      noValidate
-      onSubmit={handleSubmit(sparaJobb, visaFel)}
-      className="space-y-6"
-    >
-      {/* 1. Kund & planering */}
-      <FormSection icon={User} title="Kund & planering">
-        <FormSubsection icon={User} title="Kund">
-          <KundValjare
-            customers={customers}
-            valdId={live.customerId}
-            onValj={(id) => setValue("customerId", id, { shouldDirty: true })}
-            onNyKund={(kund) => {
-              setNyaKunder((prev) => [...prev, kund]);
-              setValue("customerId", kund.id, { shouldDirty: true });
-            }}
-          />
-        </FormSubsection>
-
-        <FormSubsection icon={ClipboardList} title="Planera arbete & bilder">
-          <Textarea
-            rows={4}
-            {...register("planeratArbete")}
-            placeholder="Vad ska göras? T.ex. byta rör i kök, dra el till garage..."
-          />
-          <Felmeddelande fel={errors.planeratArbete?.message} />
-          <div className="space-y-2">
-            <Label className="flex items-center gap-1.5">
-              <ImagePlus className="h-3.5 w-3.5 text-muted-foreground" />
-              Bilder
-            </Label>
-            <input
-              ref={fileInputRef}
-              type="file"
-              accept="image/*"
-              multiple
-              className="hidden"
-              onChange={hanteraFiler}
+      <form
+        ref={formRef}
+        noValidate
+        onSubmit={handleSubmit(sparaJobb, visaFel)}
+        className="space-y-6"
+      >
+        {/* 1. Kund & planering */}
+        <FormSection icon={User} title="Kund & planering">
+          <FormSubsection icon={User} title="Kund">
+            <KundValjare
+              customers={customers}
+              valdId={live.customerId}
+              onValj={(id) => setValue("customerId", id, { shouldDirty: true })}
+              onNyKund={(kund) => {
+                setNyaKunder((prev) => [...prev, kund]);
+                setValue("customerId", kund.id, { shouldDirty: true });
+              }}
             />
-            <SekundarKnapp
-              disabled={laddarUpp}
-              onClick={() => fileInputRef.current?.click()}
-            >
-              <ImagePlus className="h-4 w-4" />
-              {laddarUpp ? "Laddar upp..." : "Lägg till bilder"}
-            </SekundarKnapp>
-            {bilder.length > 0 && (
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 pt-2">
-                {bilder.map((bild) => (
-                  <div key={bild.key} className="relative group aspect-square">
-                    <button
-                      type="button"
-                      className="absolute inset-0 overflow-hidden rounded-lg"
-                      onClick={() => setValdBild(bild.url)}
-                      aria-label="Visa bilden förstorad"
+          </FormSubsection>
+
+          <FormSubsection icon={ClipboardList} title="Planera arbete & bilder">
+            <Textarea
+              rows={4}
+              {...register("planeratArbete")}
+              placeholder="Vad ska göras? T.ex. byta rör i kök, dra el till garage..."
+            />
+            <Felmeddelande fel={errors.planeratArbete?.message} />
+            <div className="space-y-2">
+              <Label className="flex items-center gap-1.5">
+                <ImagePlus className="h-3.5 w-3.5 text-muted-foreground" />
+                Bilder
+              </Label>
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="image/*"
+                multiple
+                className="hidden"
+                onChange={hanteraFiler}
+              />
+              <SekundarKnapp
+                disabled={laddarUpp}
+                onClick={() => fileInputRef.current?.click()}
+              >
+                <ImagePlus className="h-4 w-4" />
+                {laddarUpp ? "Laddar upp..." : "Lägg till bilder"}
+              </SekundarKnapp>
+              {bilder.length > 0 && (
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 pt-2">
+                  {bilder.map((bild) => (
+                    <div
+                      key={bild.key}
+                      className="relative group aspect-square"
                     >
-                      <Image
-                        src={bild.url}
-                        alt="Jobbild"
-                        fill
-                        sizes="(max-width: 640px) 33vw, 200px"
-                        className="object-cover"
-                      />
-                    </button>
-                    <button
-                      type="button"
-                      className="absolute top-1 right-1 rounded-full bg-black/60 p-2 text-white hover:bg-black/80"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        taBortBild(bild.key);
-                      }}
-                      aria-label="Ta bort bild"
-                    >
-                      <X className="h-3.5 w-3.5" />
-                    </button>
-                  </div>
-                ))}
+                      <button
+                        type="button"
+                        className="absolute inset-0 overflow-hidden rounded-lg"
+                        onClick={() => setValdBild(bild.url)}
+                        aria-label="Visa bilden förstorad"
+                      >
+                        <Image
+                          src={bild.url}
+                          alt="Jobbild"
+                          fill
+                          sizes="(max-width: 640px) 33vw, 200px"
+                          className="object-cover"
+                        />
+                      </button>
+                      <button
+                        type="button"
+                        className="absolute top-1 right-1 rounded-full bg-black/60 p-2 text-white hover:bg-black/80"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          taBortBild(bild.key);
+                        }}
+                        aria-label="Ta bort bild"
+                      >
+                        <X className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          </FormSubsection>
+        </FormSection>
+
+        {/* 2. Material */}
+        <FormSection icon={Package} title="Material">
+          <ArtiklarFalt materialPaslag={materialPaslag} summering={summering} />
+          <OvrigaKostnaderFalt />
+        </FormSection>
+
+        {/* 3. Tid & resor */}
+        <FormSection icon={Clock} title="Tid & resor">
+          <FormSubsection
+            icon={Clock}
+            title="Arbetstid"
+            action={
+              <SekundarKnapp
+                onClick={() => arbetstider.append({ datum: idag(), timmar: 0 })}
+              >
+                <Plus className="h-4 w-4" /> Lägg till pass
+              </SekundarKnapp>
+            }
+          >
+            {arbetstider.fields.length > 0 && (
+              <div className="hidden sm:grid sm:grid-cols-12 gap-2 text-xs font-medium text-muted-foreground px-1">
+                <div className="col-span-5 flex items-center gap-1.5">
+                  <Calendar className="h-3.5 w-3.5" />
+                  Datum
+                </div>
+                <div className="col-span-6 flex items-center gap-1.5">
+                  <Clock className="h-3.5 w-3.5" />
+                  Antal timmar
+                </div>
+                <div className="col-span-1" />
               </div>
             )}
-          </div>
-        </FormSubsection>
-      </FormSection>
-
-      {/* 2. Material */}
-      <FormSection icon={Package} title="Material">
-        <ArtiklarFalt materialPaslag={materialPaslag} summering={summering} />
-        <OvrigaKostnaderFalt />
-      </FormSection>
-
-      {/* 3. Tid & resor */}
-      <FormSection icon={Clock} title="Tid & resor">
-        <FormSubsection
-          icon={Clock}
-          title="Arbetstid"
-          action={
-            <SekundarKnapp
-              onClick={() => arbetstider.append({ datum: idag(), timmar: 0 })}
-            >
-              <Plus className="h-4 w-4" /> Lägg till pass
-            </SekundarKnapp>
-          }
-        >
-          {arbetstider.fields.length > 0 && (
-            <div className="hidden sm:grid sm:grid-cols-12 gap-2 text-xs font-medium text-muted-foreground px-1">
-              <div className="col-span-5 flex items-center gap-1.5">
-                <Calendar className="h-3.5 w-3.5" />
-                Datum
-              </div>
-              <div className="col-span-6 flex items-center gap-1.5">
-                <Clock className="h-3.5 w-3.5" />
-                Antal timmar
-              </div>
-              <div className="col-span-1" />
-            </div>
-          )}
-          {arbetstider.fields.map((field, i) => (
-            <div key={field.id} className="grid grid-cols-12 gap-2 items-end">
-              <div className="col-span-7 sm:col-span-5 space-y-1">
-                <Label className="text-xs text-muted-foreground sm:hidden flex items-center gap-1">
-                  <Calendar className="h-3 w-3" />
-                  Datum
-                </Label>
-                <Input type="date" {...register(`arbetstider.${i}.datum`)} />
-                <Felmeddelande fel={errors.arbetstider?.[i]?.datum?.message} />
-              </div>
-              <div className="col-span-4 sm:col-span-6 space-y-1">
-                <Label className="text-xs text-muted-foreground sm:hidden flex items-center gap-1">
-                  <Clock className="h-3 w-3" />
-                  Timmar
-                </Label>
-                <Input
-                  {...decimalFalt}
-                  {...register(`arbetstider.${i}.timmar`, tomtBlirNoll)}
-                  placeholder="t.ex. 7.5"
-                />
-                <Felmeddelande
-                  fel={errors.arbetstider?.[i]?.timmar?.message}
-                />
-              </div>
-              <div className="col-span-1 flex justify-end">
-                <Button
-                  type="button"
-                  size="icon"
-                  variant="ghost"
-                  onClick={() => arbetstider.remove(i)}
-                  aria-label="Ta bort arbetspass"
-                >
-                  <Trash2 className="h-4 w-4" />
-                </Button>
-              </div>
-            </div>
-          ))}
-        </FormSubsection>
-
-        <FormSubsection
-          icon={Van}
-          title="Resor"
-          action={
-            <SekundarKnapp
-              onClick={() => resor.append({ datum: idag(), stracka: 0 })}
-            >
-              <Plus className="h-4 w-4" /> Lägg till resa
-            </SekundarKnapp>
-          }
-        >
-          {resor.fields.length > 0 && (
-            <div className="hidden sm:grid sm:grid-cols-12 gap-2 text-xs font-medium text-muted-foreground px-1">
-              <div className="col-span-5 flex items-center gap-1.5">
-                <Calendar className="h-3.5 w-3.5" />
-                Datum
-              </div>
-              <div className="col-span-6 flex items-center gap-1.5">
-                <MapPin className="h-3.5 w-3.5" />
-                Sträcka (km körd)
-              </div>
-              <div className="col-span-1" />
-            </div>
-          )}
-          {resor.fields.map((field, i) => (
-            <div key={field.id} className="grid grid-cols-12 gap-2 items-end">
-              <div className="col-span-7 sm:col-span-5 space-y-1">
-                <Label className="text-xs text-muted-foreground sm:hidden flex items-center gap-1">
-                  <Calendar className="h-3 w-3" />
-                  Datum
-                </Label>
-                <Input type="date" {...register(`resor.${i}.datum`)} />
-                <Felmeddelande fel={errors.resor?.[i]?.datum?.message} />
-              </div>
-              <div className="col-span-4 sm:col-span-6 space-y-1">
-                <Label className="text-xs text-muted-foreground sm:hidden flex items-center gap-1">
-                  <MapPin className="h-3 w-3" />
-                  Sträcka (km)
-                </Label>
-                <Input
-                  {...decimalFalt}
-                  {...register(`resor.${i}.stracka`, tomtBlirNoll)}
-                  placeholder="0"
-                />
-                <Felmeddelande fel={errors.resor?.[i]?.stracka?.message} />
-              </div>
-              <div className="col-span-1 flex justify-end">
-                <Button
-                  type="button"
-                  size="icon"
-                  variant="ghost"
-                  onClick={() => resor.remove(i)}
-                  aria-label="Ta bort resa"
-                >
-                  <Trash2 className="h-4 w-4" />
-                </Button>
-              </div>
-            </div>
-          ))}
-        </FormSubsection>
-      </FormSection>
-
-      {/* 4. Utfört */}
-      <FormSection icon={Wrench} title="Utfört">
-        <FormSubsection icon={Wrench} title="Utfört arbete">
-          <Textarea
-            rows={4}
-            {...register("utfortArbete")}
-            placeholder="Beskriv vad som har gjorts i projektet..."
-          />
-          <Felmeddelande fel={errors.utfortArbete?.message} />
-        </FormSubsection>
-        <FormSubsection icon={NotebookPen} title="Övrigt">
-          <Textarea
-            rows={4}
-            {...register("anteckningar")}
-            placeholder="T.ex. tillval, garanti, kommande arbete..."
-          />
-          <Felmeddelande fel={errors.anteckningar?.message} />
-        </FormSubsection>
-      </FormSection>
-
-      {/* 5. Pris & faktura */}
-      <FormSection icon={Receipt} title="Pris & faktura">
-        <FormSubsection
-          icon={Receipt}
-          title="Prissättning"
-          description="Används för att räkna ut kostnader för arbetstid och resor."
-        >
-          <div className="grid gap-4 sm:grid-cols-2">
-            <Field
-              label="Timpris (kr/h)"
-              icon={<Clock className="h-3.5 w-3.5" />}
-              error={errors.timpris?.message}
-            >
-              <Input
-                {...decimalFalt}
-                {...register("timpris", tomtBlirNoll)}
-                placeholder="t.ex. 950"
-              />
-            </Field>
-            <Field
-              label="Milersättning (kr/km)"
-              icon={<Van className="h-3.5 w-3.5" />}
-              error={errors.milersattning?.message}
-            >
-              <Input
-                {...decimalFalt}
-                {...register("milersattning", tomtBlirNoll)}
-                placeholder="t.ex. 25"
-              />
-            </Field>
-          </div>
-          <div className="space-y-3 pt-1">
-            <ToggleRow
-              id="fast-pris"
-              label="Fakturera fast pris (åsidosätter beräknad summa på fakturan)"
-              checked={
-                !!(live.fastPris !== undefined && live.fastPris !== null)
-              }
-              onChange={(v) => {
-                if (v) {
-                  setValue("fastPris", 0, { shouldDirty: true });
-                } else {
-                  setValue("fastPris", undefined, { shouldDirty: true });
-                  setValue("fastPrisArbete", undefined, { shouldDirty: true });
-                }
-              }}
-            />
-            {live.fastPris !== undefined && live.fastPris !== null && (
-              <div className="grid gap-4 sm:grid-cols-2">
-                <Field
-                  label="Fast pris exkl. moms (kr)"
-                  icon={<Receipt className="h-3.5 w-3.5" />}
-                  error={errors.fastPris?.message}
-                >
+            {arbetstider.fields.map((field, i) => (
+              <div key={field.id} className="grid grid-cols-12 gap-2 items-end">
+                <div className="col-span-7 sm:col-span-5 space-y-1">
+                  <Label className="text-xs text-muted-foreground sm:hidden flex items-center gap-1">
+                    <Calendar className="h-3 w-3" />
+                    Datum
+                  </Label>
+                  <Input type="date" {...register(`arbetstider.${i}.datum`)} />
+                  <Felmeddelande
+                    fel={errors.arbetstider?.[i]?.datum?.message}
+                  />
+                </div>
+                <div className="col-span-4 sm:col-span-6 space-y-1">
+                  <Label className="text-xs text-muted-foreground sm:hidden flex items-center gap-1">
+                    <Clock className="h-3 w-3" />
+                    Timmar
+                  </Label>
                   <Input
                     {...decimalFalt}
-                    {...register("fastPris", tomtBlirFel)}
-                    placeholder="t.ex. 15000"
+                    {...register(`arbetstider.${i}.timmar`, tomtBlirNoll)}
+                    placeholder="t.ex. 7.5"
                   />
-                </Field>
-                <Field
-                  label="Varav arbetskostnad exkl. moms (kr)"
-                  icon={<Wrench className="h-3.5 w-3.5" />}
-                  error={errors.fastPrisArbete?.message}
-                >
-                  <Input
-                    {...decimalFalt}
-                    {...register("fastPrisArbete", tomtBlirInget)}
-                    placeholder="t.ex. 6000"
+                  <Felmeddelande
+                    fel={errors.arbetstider?.[i]?.timmar?.message}
                   />
-                  <p className="text-xs text-muted-foreground">
-                    Står på fakturan. Krävs för ROT-avdrag – ROT räknas bara
-                    på arbetskostnaden.
-                  </p>
-                </Field>
+                </div>
+                <div className="col-span-1 flex justify-end">
+                  <Button
+                    type="button"
+                    size="icon"
+                    variant="ghost"
+                    onClick={() => arbetstider.remove(i)}
+                    aria-label="Ta bort arbetspass"
+                  >
+                    <Trash2 className="h-4 w-4" />
+                  </Button>
+                </div>
+              </div>
+            ))}
+          </FormSubsection>
+
+          <FormSubsection
+            icon={Van}
+            title="Resor"
+            action={
+              <SekundarKnapp
+                onClick={() => resor.append({ datum: idag(), stracka: 0 })}
+              >
+                <Plus className="h-4 w-4" /> Lägg till resa
+              </SekundarKnapp>
+            }
+          >
+            {resor.fields.length > 0 && (
+              <div className="hidden sm:grid sm:grid-cols-12 gap-2 text-xs font-medium text-muted-foreground px-1">
+                <div className="col-span-5 flex items-center gap-1.5">
+                  <Calendar className="h-3.5 w-3.5" />
+                  Datum
+                </div>
+                <div className="col-span-6 flex items-center gap-1.5">
+                  <MapPin className="h-3.5 w-3.5" />
+                  Sträcka (km körd)
+                </div>
+                <div className="col-span-1" />
               </div>
             )}
-          </div>
-        </FormSubsection>
+            {resor.fields.map((field, i) => (
+              <div key={field.id} className="grid grid-cols-12 gap-2 items-end">
+                <div className="col-span-7 sm:col-span-5 space-y-1">
+                  <Label className="text-xs text-muted-foreground sm:hidden flex items-center gap-1">
+                    <Calendar className="h-3 w-3" />
+                    Datum
+                  </Label>
+                  <Input type="date" {...register(`resor.${i}.datum`)} />
+                  <Felmeddelande fel={errors.resor?.[i]?.datum?.message} />
+                </div>
+                <div className="col-span-4 sm:col-span-6 space-y-1">
+                  <Label className="text-xs text-muted-foreground sm:hidden flex items-center gap-1">
+                    <MapPin className="h-3 w-3" />
+                    Sträcka (km)
+                  </Label>
+                  <Input
+                    {...decimalFalt}
+                    {...register(`resor.${i}.stracka`, tomtBlirNoll)}
+                    placeholder="0"
+                  />
+                  <Felmeddelande fel={errors.resor?.[i]?.stracka?.message} />
+                </div>
+                <div className="col-span-1 flex justify-end">
+                  <Button
+                    type="button"
+                    size="icon"
+                    variant="ghost"
+                    onClick={() => resor.remove(i)}
+                    aria-label="Ta bort resa"
+                  >
+                    <Trash2 className="h-4 w-4" />
+                  </Button>
+                </div>
+              </div>
+            ))}
+          </FormSubsection>
+        </FormSection>
 
-        <FormSubsection
-          icon={ClipboardList}
-          title="Status"
-          description="Välj aktuell status för jobbet."
-        >
-          <div className="space-y-3">
-            <ToggleRow
-              id="ej-paborjat"
-              label="Ej påbörjat"
-              checked={!(live.pagaende ?? false) && !(live.utfort ?? false)}
-              onChange={() => {
-                setValue("pagaende", false, { shouldDirty: true });
-                setValue("utfort", false, { shouldDirty: true });
-              }}
+        {/* 4. Utfört */}
+        <FormSection icon={Wrench} title="Utfört">
+          <FormSubsection icon={Wrench} title="Utfört arbete">
+            <Textarea
+              rows={4}
+              {...register("utfortArbete")}
+              placeholder="Beskriv vad som har gjorts i projektet..."
             />
-            <ToggleRow
-              id="pagaende"
-              label="Pågående"
-              checked={(live.pagaende ?? false) && !(live.utfort ?? false)}
-              onChange={() => {
-                setValue("pagaende", true, { shouldDirty: true });
-                setValue("utfort", false, { shouldDirty: true });
-              }}
+            <Felmeddelande fel={errors.utfortArbete?.message} />
+          </FormSubsection>
+          <FormSubsection icon={NotebookPen} title="Övrigt">
+            <Textarea
+              rows={4}
+              {...register("anteckningar")}
+              placeholder="T.ex. tillval, garanti, kommande arbete..."
             />
-            <ToggleRow
-              id="utfort"
-              label="Jobb utfört och klart"
-              checked={live.utfort ?? false}
-              onChange={() => {
-                setValue("utfort", true, { shouldDirty: true });
-                setValue("pagaende", false, { shouldDirty: true });
-              }}
-            />
-          </div>
-          <Separator />
-          <div className="space-y-3">
-            <ToggleRow
-              id="folj-upp"
-              label="Behöver följas upp"
-              checked={live.foljUpp ?? false}
-              onChange={(v) => {
-                setValue("foljUpp", v, { shouldDirty: true });
-                if (!v) setValue("foljUppDatum", "", { shouldDirty: true });
-              }}
-            />
-            {live.foljUpp && (
+            <Felmeddelande fel={errors.anteckningar?.message} />
+          </FormSubsection>
+        </FormSection>
+
+        {/* 5. Pris & faktura */}
+        <FormSection icon={Receipt} title="Pris & faktura">
+          <FormSubsection
+            icon={Receipt}
+            title="Prissättning"
+            description="Används för att räkna ut kostnader för arbetstid och resor."
+          >
+            <div className="grid gap-4 sm:grid-cols-2">
               <Field
-                label="Följ upp senast (valfritt)"
-                icon={<Calendar className="h-3.5 w-3.5" />}
-                error={errors.foljUppDatum?.message}
+                label="Timpris (kr/h)"
+                icon={<Clock className="h-3.5 w-3.5" />}
+                error={errors.timpris?.message}
               >
                 <Input
-                  type="date"
-                  className="sm:max-w-xs"
-                  {...register("foljUppDatum")}
+                  {...decimalFalt}
+                  {...register("timpris", tomtBlirNoll)}
+                  placeholder="t.ex. 950"
                 />
               </Field>
-            )}
-            {live.foljUpp && (
-              <p className="text-xs text-muted-foreground">
-                Skriv vad som ska följas upp under Anteckningar längre ner.
-              </p>
-            )}
-          </div>
-        </FormSubsection>
-
-        <FormSubsection
-          icon={CreditCard}
-          title="Faktura & betalning"
-          description="Bockas av den som sköter fakturering och bokföring."
-        >
-          <div className="space-y-3">
-            <ToggleRow
-              id="rot"
-              label="ROT-avdrag ska tillämpas"
-              checked={live.rotAvdrag ?? false}
-              onChange={(v) =>
-                setValue("rotAvdrag", v, { shouldDirty: true })
-              }
-            />
-            <Felmeddelande fel={rotForForetag ? ROT_BARA_PRIVAT : undefined} />
-            {rotSaknas.length > 0 && (
-              <p className="flex items-start gap-1.5 text-xs font-medium text-varning">
-                <TriangleAlert className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-                Fakturan kan inte utfärdas förrän kunden har{" "}
-                {rotSaknas.join(" och ")} i kundregistret.
-              </p>
-            )}
-            {rotTak && (
-              <p className="flex items-start gap-1.5 text-xs font-medium text-varning">
-                <TriangleAlert className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-                {rotTak}
-              </p>
-            )}
-            <ToggleRow
-              id="fakturerat"
-              label="Fakturerat"
-              // En utfärdad faktura kan bara tas ut med en kreditfaktura –
-              // servern sparar alltid fakturerat då
-              checked={utfardadFaktura != null || (live.fakturerat ?? false)}
-              disabled={utfardadFaktura != null}
-              hjalptext={
-                utfardadFaktura != null ? (
-                  <span className="inline-flex items-center gap-1">
-                    <FileCheck className="h-3 w-3" />
-                    Faktura {utfardadFaktura} är utfärdad. Kreditera den på
-                    fakturasidan om den ska tas bort.
-                  </span>
-                ) : undefined
-              }
-              onChange={(v) =>
-                setValue("fakturerat", v, { shouldDirty: true })
-              }
-            />
-            <ToggleRow
-              id="betalt"
-              label="Betalt"
-              checked={live.betalt ?? false}
-              onChange={(v) => setValue("betalt", v, { shouldDirty: true })}
-            />
-            <Felmeddelande fel={errors.betalt?.message} />
-          </div>
-        </FormSubsection>
-
-        <FormSubsection
-          icon={NotebookPen}
-          title="Anteckningar"
-          description="Visas ej för kunden – syns inte på fakturan eller utskrifter."
-        >
-          <Textarea
-            rows={4}
-            {...register("internaAnteckningar")}
-            placeholder="T.ex. portkod, att följa upp, egna noteringar..."
-          />
-          <Felmeddelande fel={errors.internaAnteckningar?.message} />
-        </FormSubsection>
-      </FormSection>
-
-      {/* Summering */}
-      <FormSection
-        icon={Calculator}
-        title="Summering"
-        className="border-primary/30"
-      >
-        <div className="space-y-2 text-sm">
-          {live.artiklar?.some((a) => !a.pris) && (
-            <p className="text-xs text-varning font-medium pb-1 flex items-center gap-1.5">
-              <TriangleAlert className="h-3.5 w-3.5" />
-              En eller flera artiklar saknar pris — totalsumman är inte
-              komplett.
-            </p>
-          )}
-          <SumRow
-            label="Artiklar"
-            icon={<Package className="h-3.5 w-3.5" />}
-            value={kronor(summering.artiklarSum)}
-          />
-          {summering.ovrigaSum > 0 && (
-            <SumRow
-              label="Övriga kostnader"
-              icon={<StickyNote className="h-3.5 w-3.5" />}
-              value={kronor(summering.ovrigaSum)}
-            />
-          )}
-          <SumRow
-            label={`Arbetstid (${formateraTal(summering.totalTimmar)} h × ${formateraTal(summering.timpris)} kr/h)`}
-            icon={<Clock className="h-3.5 w-3.5" />}
-            value={kronor(summering.arbetstidSum)}
-          />
-          <SumRow
-            label={`Resor (${formateraTal(summering.totalStracka)} km × ${formateraTal(summering.milersattning)} kr/km)`}
-            icon={<Van className="h-3.5 w-3.5" />}
-            value={kronor(summering.resorSum)}
-          />
-          <Separator />
-          {live.fastPris != null ? (
-            <>
-              <SumRow
-                label="Löpande räkning exkl. moms (står inte på fakturan)"
-                icon={<Receipt className="h-3.5 w-3.5" />}
-                value={kronor(summering.totalExklMoms)}
+              <Field
+                label="Milersättning (kr/km)"
+                icon={<Van className="h-3.5 w-3.5" />}
+                error={errors.milersattning?.message}
+              >
+                <Input
+                  {...decimalFalt}
+                  {...register("milersattning", tomtBlirNoll)}
+                  placeholder="t.ex. 25"
+                />
+              </Field>
+            </div>
+            <div className="space-y-3 pt-1">
+              <ToggleRow
+                id="fast-pris"
+                label="Fakturera fast pris (åsidosätter beräknad summa på fakturan)"
+                checked={
+                  !!(live.fastPris !== undefined && live.fastPris !== null)
+                }
+                onChange={(v) => {
+                  if (v) {
+                    setValue("fastPris", 0, { shouldDirty: true });
+                  } else {
+                    setValue("fastPris", undefined, { shouldDirty: true });
+                    setValue("fastPrisArbete", undefined, {
+                      shouldDirty: true,
+                    });
+                  }
+                }}
               />
+              {live.fastPris !== undefined && live.fastPris !== null && (
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <Field
+                    label="Fast pris exkl. moms (kr)"
+                    icon={<Receipt className="h-3.5 w-3.5" />}
+                    error={errors.fastPris?.message}
+                  >
+                    <Input
+                      {...decimalFalt}
+                      {...register("fastPris", tomtBlirFel)}
+                      placeholder="t.ex. 15000"
+                    />
+                  </Field>
+                  <Field
+                    label="Varav arbetskostnad exkl. moms (kr)"
+                    icon={<Wrench className="h-3.5 w-3.5" />}
+                    error={errors.fastPrisArbete?.message}
+                  >
+                    <Input
+                      {...decimalFalt}
+                      {...register("fastPrisArbete", tomtBlirInget)}
+                      placeholder="t.ex. 6000"
+                    />
+                    <p className="text-xs text-muted-foreground">
+                      Står på fakturan. Krävs för ROT-avdrag – ROT räknas bara
+                      på arbetskostnaden.
+                    </p>
+                  </Field>
+                </div>
+              )}
+            </div>
+          </FormSubsection>
+
+          <FormSubsection
+            icon={ClipboardList}
+            title="Status"
+            description="Välj aktuell status för jobbet."
+          >
+            <div className="space-y-3">
+              <ToggleRow
+                id="ej-paborjat"
+                label="Ej påbörjat"
+                checked={!(live.pagaende ?? false) && !(live.utfort ?? false)}
+                onChange={() => {
+                  setValue("pagaende", false, { shouldDirty: true });
+                  setValue("utfort", false, { shouldDirty: true });
+                }}
+              />
+              <ToggleRow
+                id="pagaende"
+                label="Pågående"
+                checked={(live.pagaende ?? false) && !(live.utfort ?? false)}
+                onChange={() => {
+                  setValue("pagaende", true, { shouldDirty: true });
+                  setValue("utfort", false, { shouldDirty: true });
+                }}
+              />
+              <ToggleRow
+                id="utfort"
+                label="Jobb utfört och klart"
+                checked={live.utfort ?? false}
+                onChange={() => {
+                  setValue("utfort", true, { shouldDirty: true });
+                  setValue("pagaende", false, { shouldDirty: true });
+                }}
+              />
+            </div>
+            <Separator />
+            <div className="space-y-3">
+              <ToggleRow
+                id="folj-upp"
+                label="Behöver följas upp"
+                checked={live.foljUpp ?? false}
+                onChange={(v) => {
+                  setValue("foljUpp", v, { shouldDirty: true });
+                  if (!v) setValue("foljUppDatum", "", { shouldDirty: true });
+                }}
+              />
+              {live.foljUpp && (
+                <Field
+                  label="Följ upp senast (valfritt)"
+                  icon={<Calendar className="h-3.5 w-3.5" />}
+                  error={errors.foljUppDatum?.message}
+                >
+                  <Input
+                    type="date"
+                    className="sm:max-w-xs"
+                    {...register("foljUppDatum")}
+                  />
+                </Field>
+              )}
+              {live.foljUpp && (
+                <p className="text-xs text-muted-foreground">
+                  Skriv vad som ska följas upp under Anteckningar längre ner.
+                </p>
+              )}
+            </div>
+          </FormSubsection>
+
+          <FormSubsection
+            icon={CreditCard}
+            title="Faktura & betalning"
+            description="Bockas av den som sköter fakturering och bokföring."
+          >
+            <div className="space-y-3">
+              <ToggleRow
+                id="rot"
+                label="ROT-avdrag ska tillämpas"
+                checked={live.rotAvdrag ?? false}
+                onChange={(v) =>
+                  setValue("rotAvdrag", v, { shouldDirty: true })
+                }
+              />
+              <Felmeddelande
+                fel={rotForForetag ? ROT_BARA_PRIVAT : undefined}
+              />
+              {rotSaknas.length > 0 && (
+                <p className="flex items-start gap-1.5 text-xs font-medium text-varning">
+                  <TriangleAlert className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                  Fakturan kan inte utfärdas förrän kunden har{" "}
+                  {rotSaknas.join(" och ")} i kundregistret.
+                </p>
+              )}
+              {rotTak && (
+                <p className="flex items-start gap-1.5 text-xs font-medium text-varning">
+                  <TriangleAlert className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                  {rotTak}
+                </p>
+              )}
+              <ToggleRow
+                id="fakturerat"
+                label="Fakturerat"
+                // En utfärdad faktura kan bara tas ut med en kreditfaktura –
+                // servern sparar alltid fakturerat då
+                checked={utfardadFaktura != null || (live.fakturerat ?? false)}
+                disabled={utfardadFaktura != null}
+                hjalptext={
+                  utfardadFaktura != null ? (
+                    <span className="inline-flex items-center gap-1">
+                      <FileCheck className="h-3 w-3" />
+                      Faktura {utfardadFaktura} är utfärdad. Kreditera den på
+                      fakturasidan om den ska tas bort.
+                    </span>
+                  ) : undefined
+                }
+                onChange={(v) =>
+                  setValue("fakturerat", v, { shouldDirty: true })
+                }
+              />
+              <ToggleRow
+                id="betalt"
+                label="Betalt"
+                checked={live.betalt ?? false}
+                onChange={(v) => setValue("betalt", v, { shouldDirty: true })}
+              />
+              <Felmeddelande fel={errors.betalt?.message} />
+            </div>
+          </FormSubsection>
+
+          <FormSubsection
+            icon={NotebookPen}
+            title="Anteckningar"
+            description="Visas ej för kunden – syns inte på fakturan eller utskrifter."
+          >
+            <Textarea
+              rows={4}
+              {...register("internaAnteckningar")}
+              placeholder="T.ex. portkod, att följa upp, egna noteringar..."
+            />
+            <Felmeddelande fel={errors.internaAnteckningar?.message} />
+          </FormSubsection>
+        </FormSection>
+
+        {/* Summering */}
+        <FormSection
+          icon={Calculator}
+          title="Summering"
+          className="border-primary/30"
+        >
+          <div className="space-y-2 text-sm">
+            {live.artiklar?.some((a) => !a.pris) && (
+              <p className="text-xs text-varning font-medium pb-1 flex items-center gap-1.5">
+                <TriangleAlert className="h-3.5 w-3.5" />
+                En eller flera artiklar saknar pris — totalsumman är inte
+                komplett.
+              </p>
+            )}
+            <SumRow
+              label="Artiklar"
+              icon={<Package className="h-3.5 w-3.5" />}
+              value={kronor(summering.artiklarSum)}
+            />
+            {summering.ovrigaSum > 0 && (
               <SumRow
-                label="Fast pris exkl. moms"
+                label="Övriga kostnader"
+                icon={<StickyNote className="h-3.5 w-3.5" />}
+                value={kronor(summering.ovrigaSum)}
+              />
+            )}
+            <SumRow
+              label={`Arbetstid (${formateraTal(summering.totalTimmar)} h × ${formateraTal(summering.timpris)} kr/h)`}
+              icon={<Clock className="h-3.5 w-3.5" />}
+              value={kronor(summering.arbetstidSum)}
+            />
+            <SumRow
+              label={`Resor (${formateraTal(summering.totalStracka)} km × ${formateraTal(summering.milersattning)} kr/km)`}
+              icon={<Van className="h-3.5 w-3.5" />}
+              value={kronor(summering.resorSum)}
+            />
+            <Separator />
+            {live.fastPris != null ? (
+              <>
+                <SumRow
+                  label="Löpande räkning exkl. moms (står inte på fakturan)"
+                  icon={<Receipt className="h-3.5 w-3.5" />}
+                  value={kronor(summering.totalExklMoms)}
+                />
+                <SumRow
+                  label="Fast pris exkl. moms"
+                  icon={<Receipt className="h-3.5 w-3.5" />}
+                  value={kronor(faktura.exklMoms)}
+                />
+              </>
+            ) : (
+              <SumRow
+                label="Totalt exkl. moms"
                 icon={<Receipt className="h-3.5 w-3.5" />}
                 value={kronor(faktura.exklMoms)}
               />
-            </>
-          ) : (
+            )}
             <SumRow
-              label="Totalt exkl. moms"
-              icon={<Receipt className="h-3.5 w-3.5" />}
-              value={kronor(faktura.exklMoms)}
-            />
-          )}
-          <SumRow
-            label={
-              faktura.omvandMoms
-                ? "Moms 0 % (omvänd byggmoms – kunden redovisar momsen)"
-                : `Moms ${MOMS_PROCENT} %`
-            }
-            value={kronor(faktura.moms)}
-          />
-          {faktura.rotAvdrag > 0 && (
-            <SumRow
-              label={`ROT-avdrag ${ROT_PROCENT} % av ${kronor(faktura.rotUnderlag)} arbete inkl. moms`}
-              icon={<CheckCircle2 className="h-3.5 w-3.5" />}
-              value={`−${kronor(faktura.rotAvdrag)}`}
-            />
-          )}
-          {Number.isFinite(faktura.oresutjamning) && faktura.oresutjamning !== 0 && (
-            <SumRow
-              label="Öresutjämning"
-              value={kronor(faktura.oresutjamning)}
-            />
-          )}
-          <Separator />
-          <SumRow label="Att betala" value={kronor(faktura.attBetala)} />
-        </div>
-      </FormSection>
-
-      <FormKnappar>
-        <Button variant="outline" size="lg" asChild>
-          <Link
-            href={avbrytHref}
-            onClick={(e) => {
-              if (isDirty && !window.confirm("Vill du lämna utan att spara?")) {
-                e.preventDefault();
+              label={
+                faktura.omvandMoms
+                  ? "Moms 0 % (omvänd byggmoms – kunden redovisar momsen)"
+                  : `Moms ${MOMS_PROCENT} %`
               }
-            }}
-          >
-            Avbryt
-          </Link>
-        </Button>
-        <Button type="submit" size="lg" disabled={isPending || laddarUpp}>
-          {isPending ? "Sparar..." : submitLabel}
-        </Button>
-      </FormKnappar>
+              value={kronor(faktura.moms)}
+            />
+            {faktura.rotAvdrag > 0 && (
+              <SumRow
+                label={`ROT-avdrag ${ROT_PROCENT} % av ${kronor(faktura.rotUnderlag)} arbete inkl. moms`}
+                icon={<CheckCircle2 className="h-3.5 w-3.5" />}
+                value={`−${kronor(faktura.rotAvdrag)}`}
+              />
+            )}
+            {Number.isFinite(faktura.oresutjamning) &&
+              faktura.oresutjamning !== 0 && (
+                <SumRow
+                  label="Öresutjämning"
+                  value={kronor(faktura.oresutjamning)}
+                />
+              )}
+            <Separator />
+            <SumRow label="Att betala" value={kronor(faktura.attBetala)} />
+          </div>
+        </FormSection>
 
-      <BildVisare url={valdBild} onStang={() => setValdBild(null)} />
-    </form>
+        <FormKnappar>
+          <Button variant="outline" size="lg" asChild>
+            <Link
+              href={avbrytHref}
+              onClick={(e) => {
+                if (
+                  isDirty &&
+                  !window.confirm("Vill du lämna utan att spara?")
+                ) {
+                  e.preventDefault();
+                }
+              }}
+            >
+              Avbryt
+            </Link>
+          </Button>
+          <Button type="submit" size="lg" disabled={isPending || laddarUpp}>
+            {isPending ? "Sparar..." : submitLabel}
+          </Button>
+        </FormKnappar>
+
+        <BildVisare url={valdBild} onStang={() => setValdBild(null)} />
+      </form>
     </FormProvider>
   );
 }

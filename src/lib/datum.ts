@@ -63,7 +63,10 @@ export function kortDatum(datum: string): string {
 const SVENSK_TID = "Europe/Stockholm";
 
 function aretISverige(d: Date): string {
-  return d.toLocaleDateString("sv-SE", { timeZone: SVENSK_TID, year: "numeric" });
+  return d.toLocaleDateString("sv-SE", {
+    timeZone: SVENSK_TID,
+    year: "numeric",
+  });
 }
 
 /**
@@ -84,5 +87,7 @@ export function kortTidpunkt(iso: string): string {
 /** `YYYY-MM-DD` → "25 nov.", med årtal om det inte är i år. Utan tidszon. */
 export function kortDatumMedAr(datum: string): string {
   const ar = datum.slice(0, 4);
-  return ar === aretISverige(new Date()) ? kortDatum(datum) : `${kortDatum(datum)} ${ar}`;
+  return ar === aretISverige(new Date())
+    ? kortDatum(datum)
+    : `${kortDatum(datum)} ${ar}`;
 }

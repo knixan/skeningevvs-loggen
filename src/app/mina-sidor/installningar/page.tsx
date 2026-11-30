@@ -10,9 +10,7 @@ export const metadata = { title: "Inställningar – Skeningevvs-loggen" };
 export default function InstallningarPage() {
   return (
     <Sida>
-      <Suspense
-        fallback={<SidLaddar />}
-      >
+      <Suspense fallback={<SidLaddar />}>
         <InstallningarInnehall />
       </Suspense>
     </Sida>

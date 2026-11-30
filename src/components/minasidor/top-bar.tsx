@@ -87,7 +87,11 @@ export function TopBar() {
           title="Logga ut"
           className={IKONKNAPP}
         >
-          {loading ? <Loader2 className="animate-spin" aria-hidden /> : <LogOut aria-hidden />}
+          {loading ? (
+            <Loader2 className="animate-spin" aria-hidden />
+          ) : (
+            <LogOut aria-hidden />
+          )}
         </button>
       </nav>
     </header>

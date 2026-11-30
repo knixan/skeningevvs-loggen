@@ -17,7 +17,11 @@ import {
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { Chip, filterChipKlass, type ChipTon } from "@/components/minasidor/chip";
+import {
+  Chip,
+  filterChipKlass,
+  type ChipTon,
+} from "@/components/minasidor/chip";
 import { SkapaJobbKnapp, TaBortOffertKnapp } from "./offert-knappar";
 
 const statusTon: Record<OffertStatus, ChipTon> = {

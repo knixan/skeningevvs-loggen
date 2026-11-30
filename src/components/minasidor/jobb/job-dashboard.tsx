@@ -247,9 +247,9 @@ export default function JobDashboard({
                   <span className="font-medium text-foreground">
                     {kundensNamn(jobToDelete.customer) || "detta jobb"}
                   </span>{" "}
-                  är fakturerat. Fakturor och deras underlag ska sparas i sju
-                  år enligt bokföringslagen. Blev fakturan fel kan den
-                  krediteras från fakturasidan.
+                  är fakturerat. Fakturor och deras underlag ska sparas i sju år
+                  enligt bokföringslagen. Blev fakturan fel kan den krediteras
+                  från fakturasidan.
                 </AlertDialogDescription>
               </AlertDialogHeader>
               <AlertDialogFooter>

@@ -1,0 +1,13 @@
+# Alla textfiler checkas ut med LF, även på Windows – samma som Prettier
+# (endOfLine: "lf") och CI. Annars klagar `npm run format:check` på varje fil
+# som Git har gjort om till CRLF.
+* text=auto eol=lf
+
+# Binära filer
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.ttf binary

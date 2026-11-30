@@ -22,9 +22,7 @@ export default function RedigeraOffertPage({
 }) {
   return (
     <Sida>
-      <Suspense
-        fallback={<SidLaddar />}
-      >
+      <Suspense fallback={<SidLaddar />}>
         <RedigeraOffertInnehall params={params} />
       </Suspense>
     </Sida>

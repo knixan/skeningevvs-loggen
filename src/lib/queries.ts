@@ -3,11 +3,7 @@ import "server-only";
 import type { Prisma } from "@prisma/client";
 import type { FakturaData } from "./faktura";
 import type { JobbFilter, JobbRaknare, JobbSortering } from "./jobb-filter";
-import {
-  OFFERT_STATUSAR,
-  type Offert,
-  type OffertStatus,
-} from "./job-schema";
+import { OFFERT_STATUSAR, type Offert, type OffertStatus } from "./job-schema";
 import { prisma } from "./prisma";
 import { inloggatForetag } from "./server-hjalp";
 

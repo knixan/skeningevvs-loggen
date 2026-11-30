@@ -157,7 +157,10 @@ export function FakturaPdf({
       ? []
       : [
           ["Förfallodatum", faktura.forfallodatum] as InfoRad,
-          [`Betalningsvillkor`, `${saljare.forfallodagar} dagar netto`] as InfoRad,
+          [
+            `Betalningsvillkor`,
+            `${saljare.forfallodagar} dagar netto`,
+          ] as InfoRad,
           ...(saljare.drojsmalsranta > 0
             ? [[`Dröjsmålsränta`, `${saljare.drojsmalsranta}%`] as InfoRad]
             : []),
@@ -231,7 +234,9 @@ export function FakturaPdf({
             <Text style={S.kundText}>{kund.telefon}</Text>
           ) : null}
           {kund?.momsNummer ? (
-            <Text style={S.kundSub}>Köparens momsreg.nr: {kund.momsNummer}</Text>
+            <Text style={S.kundSub}>
+              Köparens momsreg.nr: {kund.momsNummer}
+            </Text>
           ) : null}
           {visaPersonnummer ? (
             <Text style={S.kundSub}>Personnummer: {kund?.personnummer}</Text>
@@ -351,28 +356,29 @@ export function FakturaPdf({
             Har den redan betalats återbetalar vi beloppet.
           </Text>
         ) : null}
-        {!arKredit && (saljare.bankgiro || saljare.plusgiro || saljare.swish) && (
-          <View style={S.payGrid}>
-            <View style={S.payBlock}>
-              <Text style={S.payLabel}>Betalningsuppgifter</Text>
-              {saljare.bankgiro ? (
-                <Text style={S.payText}>Bankgiro: {saljare.bankgiro}</Text>
-              ) : null}
-              {saljare.plusgiro ? (
-                <Text style={S.payText}>Plusgiro: {saljare.plusgiro}</Text>
-              ) : null}
-              {saljare.swish ? (
-                <Text style={S.payText}>Swish: {saljare.swish}</Text>
-              ) : null}
+        {!arKredit &&
+          (saljare.bankgiro || saljare.plusgiro || saljare.swish) && (
+            <View style={S.payGrid}>
+              <View style={S.payBlock}>
+                <Text style={S.payLabel}>Betalningsuppgifter</Text>
+                {saljare.bankgiro ? (
+                  <Text style={S.payText}>Bankgiro: {saljare.bankgiro}</Text>
+                ) : null}
+                {saljare.plusgiro ? (
+                  <Text style={S.payText}>Plusgiro: {saljare.plusgiro}</Text>
+                ) : null}
+                {saljare.swish ? (
+                  <Text style={S.payText}>Swish: {saljare.swish}</Text>
+                ) : null}
+              </View>
+              <View style={S.payBlock}>
+                <Text style={S.payLabel}>Ange vid betalning</Text>
+                <Text style={S.payText}>
+                  Fakturanummer {faktura.fakturanummer ?? "–"}
+                </Text>
+              </View>
             </View>
-            <View style={S.payBlock}>
-              <Text style={S.payLabel}>Ange vid betalning</Text>
-              <Text style={S.payText}>
-                Fakturanummer {faktura.fakturanummer ?? "–"}
-              </Text>
-            </View>
-          </View>
-        )}
+          )}
 
         {/* ── Footer ── */}
         {saljare.fakturatext ? (

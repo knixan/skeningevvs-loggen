@@ -286,7 +286,9 @@ export default function SkrivUtOffert({ offertId, offert, logoUrl }: Props) {
             <tbody>
               <tr>
                 <td>
-                  {offert.fastPris ? "Fast pris exkl. moms" : "Summa exkl. moms"}
+                  {offert.fastPris
+                    ? "Fast pris exkl. moms"
+                    : "Summa exkl. moms"}
                 </td>
                 <td>{kr(summa.exklMoms)}</td>
               </tr>

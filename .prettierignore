@@ -1,0 +1,16 @@
+# Genereras av npm
+package-lock.json
+
+# Migreringarna är redan körda mot databasen – ändra dem aldrig
+prisma/migrations/
+
+# Privat för AI-agenten
+.claude/
+
+# Bygg och genererat
+.next/
+next-env.d.ts
+coverage/
+
+# Testdatan är tabeller med en artikel/kund per rad – läsbarare oformaterad
+scripts/testdata.mjs

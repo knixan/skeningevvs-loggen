@@ -346,10 +346,7 @@ export default function CustomerForm({
               error={errors.momsNummer?.message}
               className="sm:max-w-sm"
             >
-              <Input
-                {...register("momsNummer")}
-                placeholder="SE556677889901"
-              />
+              <Input {...register("momsNummer")} placeholder="SE556677889901" />
             </Field>
           </div>
         </FormSection>

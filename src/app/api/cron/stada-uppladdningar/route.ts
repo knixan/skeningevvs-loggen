@@ -25,7 +25,10 @@ export async function GET(request: Request) {
   }
 
   const gamla = await prisma.uppladdning.findMany({
-    where: { anvand: false, skapad: { lt: new Date(Date.now() - ETT_DYGN_MS) } },
+    where: {
+      anvand: false,
+      skapad: { lt: new Date(Date.now() - ETT_DYGN_MS) },
+    },
     select: { key: true },
     take: PER_KORNING,
   });
