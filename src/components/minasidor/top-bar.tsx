@@ -8,6 +8,7 @@ import { Loader2, LogOut } from "lucide-react";
 import { signOut } from "@/lib/auth-client";
 import { cn } from "@/lib/utils";
 import { toppradItems } from "./nav-items";
+import { arUtskrift } from "./mina-sidor-nav";
 
 // Logotypen till vänster. Till höger: på mobilen ikoner för sidorna som inte
 // får plats i bottenmenyn (statistik, företag, inställningar), och alltid
@@ -20,6 +21,9 @@ export function TopBar() {
   const router = useRouter();
   const pathname = usePathname();
   const [loading, setLoading] = useState(false);
+  // Utskrifterna saknar meny och dokumentet står mitt på skärmen – då står
+  // loggan också i mitten, och ikonerna till höger ligger kvar i hörnet
+  const utskrift = arUtskrift(pathname);
 
   async function handleLogout() {
     setLoading(true);
@@ -30,7 +34,14 @@ export function TopBar() {
 
   return (
     // print:hidden – syns inte på utskrivna fakturor och offerter
-    <header className="flex h-14 shrink-0 items-center justify-between gap-2 border-b bg-background px-4 print:hidden">
+    <header
+      className={cn(
+        "relative flex h-14 shrink-0 items-center gap-2 border-b bg-background px-4 print:hidden",
+        // Bara från md – på mobilen krockar en centrerad logga med ikonerna
+        "justify-between",
+        utskrift && "md:justify-center",
+      )}
+    >
       <Link href="/mina-sidor" aria-label="Till jobben" className="shrink-0">
         <Image
           src="/skeningevvs-faktura-logga.png"
@@ -42,7 +53,13 @@ export function TopBar() {
         />
       </Link>
 
-      <nav aria-label="Fler sidor" className="flex items-center gap-1">
+      <nav
+        aria-label="Fler sidor"
+        className={cn(
+          "flex items-center gap-1",
+          utskrift && "md:absolute md:inset-y-0 md:right-4",
+        )}
+      >
         {toppradItems.map(({ href, mobileLabel, icon: Icon, isActive }) => {
           const aktiv = isActive(pathname);
           return (

@@ -69,9 +69,10 @@ export default function SkrivUtOffert({ offertId, offert, logoUrl }: Props) {
     // Vit bakgrund ända ner – layouten runt om har sidans gråa bakgrund
     <div className="flex-1 bg-white">
       <style>{`
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: Arial, sans-serif; font-size: 10pt; color: #1a1a1a; background: white; }
-        .sida { padding: 2cm; max-width: 21cm; margin: 0 auto; }
+        /* Bara inuti offerten – ett globalt "*" tar bort paddingen i appens
+           topprad och knappar (Tailwinds klasser ligger i ett lager och förlorar) */
+        .sida, .sida * { box-sizing: border-box; margin: 0; padding: 0; }
+        .sida { padding: 2cm; max-width: 21cm; margin: 0 auto; font-family: Arial, sans-serif; font-size: 10pt; color: #1a1a1a; }
 
         .header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #1a1a1a; padding-bottom: 16px; margin-bottom: 20px; }
         .logo-block { display: flex; align-items: center; gap: 12px; }
@@ -133,6 +134,7 @@ export default function SkrivUtOffert({ offertId, offert, logoUrl }: Props) {
         style={{
           display: "flex",
           flexWrap: "wrap",
+          justifyContent: "center",
           gap: 8,
           padding: "12px 16px",
           borderBottom: "1px solid #e5e7eb",
