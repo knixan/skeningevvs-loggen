@@ -66,7 +66,8 @@ export default function SkrivUtOffert({ offertId, offert, logoUrl }: Props) {
   );
 
   return (
-    <>
+    // Vit bakgrund ända ner – layouten runt om har sidans gråa bakgrund
+    <div className="flex-1 bg-white">
       <style>{`
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body { font-family: Arial, sans-serif; font-size: 10pt; color: #1a1a1a; background: white; }
@@ -76,6 +77,8 @@ export default function SkrivUtOffert({ offertId, offert, logoUrl }: Props) {
         .logo-block { display: flex; align-items: center; gap: 12px; }
         .logo-block img { max-height: 60px; max-width: 160px; object-fit: contain; }
         .company-name { font-size: 18pt; font-weight: 700; }
+        /* Loggan visar redan vem det är – då räcker ett mindre namn */
+        .logo-block .med-logga .company-name { font-size: 12pt; }
         .company-details { font-size: 8.5pt; color: #555; margin-top: 4px; line-height: 1.5; }
         .offert-info { text-align: right; }
         .offert-info h1 { font-size: 22pt; font-weight: 700; color: #1a1a1a; }
@@ -93,13 +96,17 @@ export default function SkrivUtOffert({ offertId, offert, logoUrl }: Props) {
         table.rader th { text-align: left; font-size: 8pt; text-transform: uppercase; color: #888; padding: 5px 6px; border-bottom: 1.5px solid #1a1a1a; }
         table.rader td { padding: 6px 6px; border-bottom: 1px solid #eee; font-size: 9.5pt; vertical-align: top; }
         table.rader tr:last-child td { border-bottom: none; }
-        .right { text-align: right; }
+        /* Belopp bryts aldrig – "kr" ska stå på samma rad som siffrorna */
+        .right { text-align: right; white-space: nowrap; }
+        table.rader th.right, table.rader td.right { padding-left: 14px; }
         .bold { font-weight: 600; }
 
-        .summering { margin-left: auto; width: 300px; margin-bottom: 24px; }
+        .summering { margin-left: auto; width: 340px; max-width: 100%; margin-bottom: 24px; }
         .summering table { width: 100%; border-collapse: collapse; }
-        .summering td { padding: 4px 0; font-size: 9.5pt; }
-        .summering td:last-child { text-align: right; }
+        .summering td { padding: 4px 0; font-size: 9.5pt; vertical-align: top; }
+        .summering td:first-child { padding-right: 16px; }
+        .summering td:last-child { text-align: right; white-space: nowrap; }
+        .summering .total-rad td { vertical-align: baseline; }
         .summering .total-rad td { border-top: 1.5px solid #1a1a1a; font-weight: 700; font-size: 11pt; padding-top: 8px; }
         .summering .moms-rad td { color: #555; font-size: 9pt; }
 
@@ -151,7 +158,7 @@ export default function SkrivUtOffert({ offertId, offert, logoUrl }: Props) {
               <>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={logoUrl} alt="Logotyp" />
-                <div>
+                <div className="med-logga">
                   <div className="company-name">{saljare.namn}</div>
                   {foretagsDetaljer}
                 </div>
@@ -300,7 +307,10 @@ export default function SkrivUtOffert({ offertId, offert, logoUrl }: Props) {
                   <tr className="moms-rad">
                     <td>
                       Preliminärt ROT-avdrag {satser.rotProcent}% (av{" "}
-                      {kr(summa.rotUnderlag)} arbete inkl. moms)*
+                      <span style={{ whiteSpace: "nowrap" }}>
+                        {kr(summa.rotUnderlag)}
+                      </span>{" "}
+                      arbete inkl. moms)*
                     </td>
                     <td style={{ color: "#dc2626" }}>−{kr(summa.rotAvdrag)}</td>
                   </tr>
@@ -354,6 +364,6 @@ export default function SkrivUtOffert({ offertId, offert, logoUrl }: Props) {
           </p>
         )}
       </div>
-    </>
+    </div>
   );
 }

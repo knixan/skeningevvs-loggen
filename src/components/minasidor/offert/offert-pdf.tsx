@@ -36,6 +36,8 @@ const S = StyleSheet.create({
   },
   logo: { maxHeight: 50, maxWidth: 130, objectFit: "contain", marginBottom: 6 },
   companyName: { fontFamily: "Helvetica-Bold", fontSize: 15 },
+  // Loggan visar redan vem det är – då räcker ett mindre namn
+  companyNameMedLogga: { fontSize: 10 },
   companyDetails: { fontSize: 8, color: "#555", marginTop: 3, lineHeight: 1.5 },
 
   infoRight: { alignItems: "flex-end" },
@@ -78,12 +80,17 @@ const S = StyleSheet.create({
   tdDescSub: { fontSize: 8, color: "#888" },
   tdRight: { fontSize: 9, textAlign: "right" },
   tdBold: { fontFamily: "Helvetica-Bold" },
+  // Breda nog för "123 456,78 kr" i fetstil, så att "kr" inte hamnar på
+  // en egen rad. paddingLeft ger luft mellan kolumnerna.
+  kolAntal: { width: 50, paddingLeft: 8 },
+  kolAPris: { width: 84, paddingLeft: 8 },
+  kolBelopp: { width: 84, paddingLeft: 8 },
 
   summWrap: { alignItems: "flex-end", marginBottom: 18 },
-  summBox: { width: 270 },
+  summBox: { width: 290 },
   summRow: { flexDirection: "row", paddingVertical: 3 },
-  summLabel: { flex: 1, fontSize: 9, paddingRight: 8 },
-  summValue: { fontSize: 9, textAlign: "right" },
+  summLabel: { flex: 1, fontSize: 9, paddingRight: 12 },
+  summValue: { width: 84, fontSize: 9, textAlign: "right" },
   summMuted: { fontSize: 8, color: "#555" },
   summRot: { fontSize: 8, color: "#dc2626" },
   summDivider: {
@@ -94,6 +101,7 @@ const S = StyleSheet.create({
   },
   summTotalLabel: { fontFamily: "Helvetica-Bold", fontSize: 11, flex: 1 },
   summTotalValue: {
+    width: 100,
     fontFamily: "Helvetica-Bold",
     fontSize: 11,
     textAlign: "right",
@@ -136,7 +144,13 @@ export function OffertPdf({
               // eslint-disable-next-line jsx-a11y/alt-text -- @react-pdf/renderer's Image, not an HTML img
               <Image src={logoUrl} style={S.logo} />
             )}
-            <Text style={S.companyName}>{saljare.namn}</Text>
+            <Text
+              style={
+                logoUrl ? [S.companyName, S.companyNameMedLogga] : S.companyName
+              }
+            >
+              {saljare.namn}
+            </Text>
             <View style={S.companyDetails}>
               {saljare.orgNummer ? (
                 <Text>Org.nr {saljare.orgNummer}</Text>
@@ -202,13 +216,13 @@ export function OffertPdf({
           <View style={S.tableWrap}>
             <View style={S.tableHead}>
               <Text style={[S.th, { flex: 1 }]}>Beskrivning</Text>
-              <Text style={[S.th, { width: 44, textAlign: "right" }]}>
+              <Text style={[S.th, S.kolAntal, { textAlign: "right" }]}>
                 Antal
               </Text>
-              <Text style={[S.th, { width: 62, textAlign: "right" }]}>
+              <Text style={[S.th, S.kolAPris, { textAlign: "right" }]}>
                 À-pris
               </Text>
-              <Text style={[S.th, { width: 68, textAlign: "right" }]}>
+              <Text style={[S.th, S.kolBelopp, { textAlign: "right" }]}>
                 Belopp
               </Text>
             </View>
@@ -221,13 +235,13 @@ export function OffertPdf({
                     <Text style={S.tdDescSub}>{rad.detalj}</Text>
                   ) : null}
                 </View>
-                <Text style={[S.tdRight, { width: 44 }]}>
+                <Text style={[S.tdRight, S.kolAntal]}>
                   {formateraAntal(rad.antal, rad.enhet)}
                 </Text>
-                <Text style={[S.tdRight, { width: 62 }]}>
+                <Text style={[S.tdRight, S.kolAPris]}>
                   {fakturaAPris(rad)}
                 </Text>
-                <Text style={[S.tdRight, S.tdBold, { width: 68 }]}>
+                <Text style={[S.tdRight, S.tdBold, S.kolBelopp]}>
                   {kr(rad.belopp)}
                 </Text>
               </View>
