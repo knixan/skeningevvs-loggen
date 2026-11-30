@@ -20,7 +20,7 @@ The app was built privately for Skeninge VVS. The source code is public as part 
 - **Company details**: logo, contact info, invoice settings
 - **Image uploads** for job photos and company logo via UploadThing. Uploads are registered per company, and unsaved uploads are cleaned up daily by a Vercel cron job
 - **Login**: email + password, no email verification. Only one account can ever be registered.
-- **No email**: the app sends no emails (no password reset, invoices are printed or saved as PDF). If that is added later, [Resend](https://resend.com/) is the planned choice, set up on Skeninge VVS' own domain – see the handover [issue #32](https://github.com/knixan/skeningevvs-loggen/issues/32).
+- **No email**: the app sends no emails (no password reset, invoices are printed or saved as PDF). If that is added later, [Resend](https://resend.com/) is the planned choice, set up on Skeninge VVS' own domain – see the handover [issue #32](https://github.com/skeningevvs/skeningevvs-loggen/issues/32).
 
 ## Tech stack
 
@@ -104,7 +104,7 @@ prisma/
 
 ## Deployment
 
-The app is built to run on Vercel with an external Postgres database (e.g. Neon). Set the same environment variables as above in the project settings, with `BETTER_AUTH_URL` set to the production `https://` domain. `vercel.json` runs the functions in London (`lhr1`), close to the database – change it if the database moves. It also schedules the daily upload cleanup (03:00 UTC), which needs `CRON_SECRET`. Moving the app to Skeninge VVS' own accounts and domain is described in [issue #32](https://github.com/knixan/skeningevvs-loggen/issues/32).
+The app is built to run on Vercel with an external Postgres database (e.g. Neon). Set the same environment variables as above in the project settings, with `BETTER_AUTH_URL` set to the production `https://` domain. `vercel.json` runs the functions in London (`lhr1`), close to the database – change it if the database moves. It also schedules the daily upload cleanup (03:00 UTC), which needs `CRON_SECRET`. Moving the app to Skeninge VVS' own accounts and domain is described in [issue #32](https://github.com/skeningevvs/skeningevvs-loggen/issues/32).
 
 ## License
 

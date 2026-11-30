@@ -158,7 +158,9 @@ Användaren vill fräscha upp och fördjupa sina kunskaper medan hen bygger – 
 
 - **Committa och pusha aldrig.** Användaren committar själv.
 - Avsluta med ett commit-meddelande på svenska: kort rubrik, tom rad, punktlista. Sist: `Co-Authored-By`-raden från systemet.
-- Jobbet sker direkt på `main`. Appen körs på Vercel – en push till `main` kan gå ut i produktion.
+- Jobbet sker direkt på `main`. Två remotes:
+  - `origin` = `knixan/skeningevvs-loggen`, Josefines publika portfoliokopia. Ingen produktion.
+  - `skeningevvs` = `skeningevvs/skeningevvs-loggen`, Skeninge VVS AB:s repo. Deras Vercel bygger därifrån – en push till `skeningevvs main` går ut i produktion.
 
 ## Databas
 
@@ -169,7 +171,7 @@ Användaren vill fräscha upp och fördjupa sina kunskaper medan hen bygger – 
 
 ## Kanban
 
-GitHub Project 23 (`knixan`, "Skeninge VVS Loggen"), repo `knixan/skeningevvs-loggen`.
+GitHub Project 23 (`knixan`, "Skeninge VVS Loggen"), repo `skeningevvs/skeningevvs-loggen` (issues ligger där).
 
 - Uppdatera korten när du blir klar med något: bocka av, flytta status, skapa nya kort för det som blir kvar.
 - Sätt **Priority** (P0 = trasigt/fel belopp/säkerhet, P1 = bör göras snart, P2 = önskemål) och **Size** på nya kort.
@@ -184,7 +186,7 @@ GitHub Project 23 (`knixan`, "Skeninge VVS Loggen"), repo `knixan/skeningevvs-lo
 | Size-fält     | `PVTSSF_lAHODHG13M4Bsg8dzhquxVI` – XS `6c6483d2`, S `f784b110`, M `7515a9f1`, L `817d0097`, XL `db339eb2`             |
 
 ```bash
-gh issue create -R knixan/skeningevvs-loggen --title "…" --body-file kort.md
+gh issue create -R skeningevvs/skeningevvs-loggen --title "…" --body-file kort.md
 gh project item-add 23 --owner knixan --url <issue-url> --format json --jq .id
 gh project item-edit --project-id PVT_kwHODHG13M4Bsg8d --id <item-id> \
   --field-id PVTSSF_lAHODHG13M4Bsg8dzhquxFU --single-select-option-id f75ad846
