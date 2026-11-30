@@ -108,9 +108,22 @@ The app is built to run on Vercel with an external Postgres database (e.g. Neon)
 
 ## License
 
-Copyright © 2026 knixan. All rights reserved.
+Copyright © 2026 Josefine, [kodochdesign.se](https://kodochdesign.se). All rights reserved.
 
-This project was built privately for Skeninge VVS and is published here only to be shown in my portfolio.
+I own the copyright to this code. It was built for Skeninge VVS AB and is also published here to be shown in my portfolio. I keep the right to reuse the code and ideas in other projects.
+
+### Skeninge VVS AB
+
+Skeninge VVS AB has received a copy of the code and a permanent, non-exclusive right to use it in its own business. This includes the right to:
+
+- run the app for its own business, on its own accounts and domain
+- change and develop the code for its own use – itself, or by hiring someone else to do it
+
+Skeninge VVS AB may not sell, license, or give the code to others, or build a product or service for others on it. The right to use the code does not transfer the copyright.
+
+The data in the app – customers, jobs, quotes, and invoices – belongs to Skeninge VVS AB.
+
+### Everyone else
 
 - **Allowed:** reading and studying the code for **educational purposes** — for example to learn from it, or to discuss it in a course or classroom.
 - **Not allowed:** copying, redistributing, or using the code, in whole or in part, **commercially** or **in another company or business** — for example running it for your own business, selling it, or building a product or service on it.
