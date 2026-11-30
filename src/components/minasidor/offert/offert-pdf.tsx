@@ -319,35 +319,39 @@ export function OffertPdf({
         </View>
 
         {/* ── Villkor och giltighet ── */}
-        {offert.villkor ? (
-          <View style={S.villkor}>
-            <Text style={S.label}>Villkor</Text>
-            <Text style={S.villkorText}>{offert.villkor}</Text>
-          </View>
-        ) : null}
-        <Text style={S.giltighet}>
-          Offerten gäller till och med {offert.giltigTill}.
-        </Text>
-        {(saljare.fSkatt || saljarensMomsNummer(saljare)) && (
-          // Inget "✓" – PDF:ens standardtypsnitt har bara tecknen i WinAnsi
-          <Text style={S.fskatt}>
-            {[
-              saljare.fSkatt && "Godkänd för F-skatt",
-              saljarensMomsNummer(saljare) &&
-                `Momsreg.nr: ${saljarensMomsNummer(saljare)}`,
-            ]
-              .filter(Boolean)
-              .join(" · ")}
+        {/* wrap={false}: avslutningen delas aldrig mellan två sidor – annars
+            kan ROT-noten hamna ensam på en ny sida */}
+        <View wrap={false}>
+          {offert.villkor ? (
+            <View style={S.villkor}>
+              <Text style={S.label}>Villkor</Text>
+              <Text style={S.villkorText}>{offert.villkor}</Text>
+            </View>
+          ) : null}
+          <Text style={S.giltighet}>
+            Offerten gäller till och med {offert.giltigTill}.
           </Text>
-        )}
-        {offert.rotAvdrag && (
-          <Text style={S.fskatt}>
-            * ROT-avdraget är preliminärt: {satser.rotProcent}% av
-            arbetskostnaden inkl. moms. Det förutsätter att du har rätt till
-            avdraget och att Skatteverket godkänner det. Medges det inte, helt
-            eller delvis, betalar du mellanskillnaden.
-          </Text>
-        )}
+          {(saljare.fSkatt || saljarensMomsNummer(saljare)) && (
+            // Inget "✓" – PDF:ens standardtypsnitt har bara tecknen i WinAnsi
+            <Text style={S.fskatt}>
+              {[
+                saljare.fSkatt && "Godkänd för F-skatt",
+                saljarensMomsNummer(saljare) &&
+                  `Momsreg.nr: ${saljarensMomsNummer(saljare)}`,
+              ]
+                .filter(Boolean)
+                .join(" · ")}
+            </Text>
+          )}
+          {offert.rotAvdrag && (
+            <Text style={S.fskatt}>
+              * ROT-avdraget är preliminärt: {satser.rotProcent}% av
+              arbetskostnaden inkl. moms. Det förutsätter att du har rätt till
+              avdraget och att Skatteverket godkänner det. Medges det inte, helt
+              eller delvis, betalar du mellanskillnaden.
+            </Text>
+          )}
+        </View>
       </Page>
     </Document>
   );

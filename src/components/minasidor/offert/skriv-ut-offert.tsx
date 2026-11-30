@@ -114,11 +114,16 @@ export default function SkrivUtOffert({ offertId, offert, logoUrl }: Props) {
         .villkor h4 { font-size: 8pt; text-transform: uppercase; color: #888; letter-spacing: 0.08em; margin-bottom: 6px; }
         .giltighet { font-size: 9.5pt; margin-top: 12px; font-weight: 600; }
         .fskatt { font-size: 8.5pt; color: #555; margin-top: 8px; }
+        /* Villkor, giltighet och ROT-not flyttar till nästa sida tillsammans */
+        .avslutning { break-inside: avoid; }
 
         @media print {
           body { margin: 0; }
-          .sida { padding: 1.5cm; }
-          @page { margin: 0; size: A4; }
+          /* Marginalen överst och nederst ligger på @page så att den gäller
+             varje utskriven sida – padding på .sida hamnar bara överst på
+             första sidan, och sida 2 börjar då ända uppe vid kanten */
+          .sida { padding: 0 1.5cm; }
+          @page { margin: 1.5cm 0; size: A4; }
           nav, footer, .no-print { display: none !important; }
         }
       `}</style>
@@ -334,35 +339,37 @@ export default function SkrivUtOffert({ offertId, offert, logoUrl }: Props) {
           </table>
         </div>
 
-        {/* Villkor och giltighet */}
-        {offert.villkor && (
-          <div className="villkor">
-            <h4>Villkor</h4>
-            {offert.villkor}
-          </div>
-        )}
-        <p className="giltighet">
-          Offerten gäller till och med {offert.giltigTill}.
-        </p>
-        {(saljare.fSkatt || saljarensMomsNummer(saljare)) && (
-          <p className="fskatt">
-            {[
-              saljare.fSkatt && "✓ Godkänd för F-skatt",
-              saljarensMomsNummer(saljare) &&
-                `Momsreg.nr: ${saljarensMomsNummer(saljare)}`,
-            ]
-              .filter(Boolean)
-              .join(" · ")}
+        {/* Villkor och giltighet – delas aldrig mellan två sidor */}
+        <div className="avslutning">
+          {offert.villkor && (
+            <div className="villkor">
+              <h4>Villkor</h4>
+              {offert.villkor}
+            </div>
+          )}
+          <p className="giltighet">
+            Offerten gäller till och med {offert.giltigTill}.
           </p>
-        )}
-        {offert.rotAvdrag && (
-          <p className="fskatt" style={{ marginTop: 4 }}>
-            * ROT-avdraget är preliminärt: {satser.rotProcent}% av
-            arbetskostnaden inkl. moms. Det förutsätter att du har rätt till
-            avdraget och att Skatteverket godkänner det. Medges det inte, helt
-            eller delvis, betalar du mellanskillnaden.
-          </p>
-        )}
+          {(saljare.fSkatt || saljarensMomsNummer(saljare)) && (
+            <p className="fskatt">
+              {[
+                saljare.fSkatt && "✓ Godkänd för F-skatt",
+                saljarensMomsNummer(saljare) &&
+                  `Momsreg.nr: ${saljarensMomsNummer(saljare)}`,
+              ]
+                .filter(Boolean)
+                .join(" · ")}
+            </p>
+          )}
+          {offert.rotAvdrag && (
+            <p className="fskatt" style={{ marginTop: 4 }}>
+              * ROT-avdraget är preliminärt: {satser.rotProcent}% av
+              arbetskostnaden inkl. moms. Det förutsätter att du har rätt till
+              avdraget och att Skatteverket godkänner det. Medges det inte, helt
+              eller delvis, betalar du mellanskillnaden.
+            </p>
+          )}
+        </div>
       </div>
     </div>
   );
